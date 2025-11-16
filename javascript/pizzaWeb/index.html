@@ -1,0 +1,223 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#C0392B" />
+  <title>Bella Pizza | Wood-Fired Italian Pizzeria</title>
+
+  <!-- ✅ Main CSS file link -->
+  <link rel="stylesheet" href="index.css"/>
+
+  <!-- ✅ Important Google Font preconnect links (faster font loading) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- ✅ Actual Google Fonts link (Nunito Sans & Playfair Display) -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700&family=Playfair+Display:wght@500;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <!-- Accessibility: Skip link for keyboard users -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ✅ Header (Navigation Bar) -->
+  <header class="site-header">
+    <nav class="nav" aria-label="Main">
+      <!-- Website Logo / Brand -->
+      <a href="#home" class="brand" aria-label="Bella Pizza home">
+        <span class="brand-mark" aria-hidden="true">
+          <!-- SVG Pizza Slice Icon -->
+          <svg viewBox="0 0 64 64" width="28" height="28" role="img" aria-hidden="true">
+            <path fill="#F4C16E" d="M4 8l56 16L28 60z"/>
+            <path fill="#C0392B" d="M12 13l40 12-25 28z"/>
+            <circle cx="28" cy="34" r="3.5" fill="#8E2E2E"/>
+            <circle cx="35" cy="27" r="3" fill="#8E2E2E"/>
+            <circle cx="22" cy="26" r="3" fill="#8E2E2E"/>
+            <path fill="#F9E4C8" d="M4 8l8 5 40 12-4 4z"/>
+          </svg>
+        </span>
+        <span class="brand-text">Bella Pizza <span class="flag" aria-hidden="true"></span></span>
+      </a>
+
+      <!-- ✅ Mobile menu toggle button -->
+      <button class="nav-toggle" aria-controls="nav-menu" aria-expanded="false" aria-label="Toggle menu">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+
+      <!-- ✅ Navigation menu links -->
+      <ul id="nav-menu" class="nav-links">
+        <li><a href="#home" class="nav-link">Home</a></li>
+        <li><a href="#menu" class="nav-link">Menu</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+        <li class="nav-cta"><a href="#menu" class="btn btn-primary">Order Now</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ✅ Hero Section (Main banner) -->
+    <section class="hero" id="home" aria-label="Welcome">
+      <div class="hero-media" aria-hidden="true"></div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <p class="kicker">🇮🇹 Authentic Neapolitan • Wood-Fired</p>
+        <h1>Handcrafted Pizza, Warm Italian Hospitality</h1>
+        <p class="subtitle">From San Marzano tomatoes to fresh basil, we bring Italy to your table.</p>
+        <div class="hero-actions">
+          <a href="#menu" class="btn btn-primary">View Menu</a>
+          <a href="#contact" class="btn btn-light">Book a Table</a>
+        </div>
+        <div class="hero-stamp" aria-label="Open hours">
+          Open Today: 11:00 – 22:00
+        </div>
+      </div>
+    </section>
+
+    <!-- ✅ Menu Section -->
+    <section class="section" id="menu" aria-labelledby="menu-title">
+      <div class="container">
+        <h2 id="menu-title">Our Pizza Menu</h2>
+        <p class="section-intro">Classic favorites and chef’s specials baked in our wood-fired oven.</p>
+
+        <!-- Filter Buttons for Menu -->
+        <div class="filters" role="tablist" aria-label="Filter menu">
+          <button class="filter-btn active" role="tab" aria-selected="true" data-filter="all">All</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-filter="veg">Vegetarian</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-filter="meat">Meat</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-filter="spicy">Spicy</button>
+        </div>
+
+        <!-- ✅ Pizza Menu Items -->
+        <ul class="menu-grid" aria-live="polite">
+          <!-- Example pizza item -->
+          <li class="menu-item" data-tags="classic,veg">
+            <div class="menu-card">
+              <div class="menu-header">
+                <h3 class="menu-name">Margherita <span class="badge badge-veg" title="Vegetarian">🌿</span></h3>
+                <div class="menu-price">$12</div>
+              </div>
+              <p class="menu-desc">San Marzano tomato, fior di latte mozzarella, fresh basil, EVOO.</p>
+            </div>
+          </li>
+
+          <!-- (Other menu items below...) -->
+        </ul>
+
+        <p class="menu-note">Gluten-free crust +$2 • Extra toppings +$2 • Vegan cheese +$2</p>
+      </div>
+    </section>
+
+    <!-- ✅ About Section -->
+    <section class="section section-alt" id="about" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div class="about-media">
+          <img src="https://images.unsplash.com/photo-1542281286-9e0a16bb7366?q=80&w=1400&auto=format&fit=crop" alt="Wood-fired pizza oven with flames" loading="lazy">
+          <span class="photo-strap" aria-hidden="true"></span>
+        </div>
+        <div class="about-content">
+          <h2 id="about-title" style="color: black;">About Bella Pizza</h2>
+          <p>Founded by the Rossi family, we follow time-honored Neapolitan traditions: long-fermented dough, San Marzano tomatoes, and fresh local produce.</p>
+          <ul class="list-check">
+            <li>72-hour naturally leavened dough</li>
+            <li>San Marzano DOP tomatoes &amp; fior di latte</li>
+            <li>Wood-fired oven at 900°F for perfect char</li>
+          </ul>
+          <div class="about-cta">
+            <a href="#menu" class="btn btn-primary">Explore Menu</a>
+            <a href="#contact" class="btn btn-outline">Visit Us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ✅ Contact Section -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <!-- Contact Form -->
+        <div class="contact-form-wrap">
+          <h2 id="contact-title">Get in Touch</h2>
+          <p>Book a table, plan an event, or ask us anything. We’ll reply ASAP.</p>
+
+          <form id="contact-form" novalidate>
+            <!-- Name Field -->
+            <div class="form-field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" placeholder="Your full name" required />
+              <span class="error" id="error-name"></span>
+            </div>
+
+            <!-- Email Field -->
+            <div class="form-field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="you@example.com" required />
+              <span class="error" id="error-email"></span>
+            </div>
+
+            <!-- Message Field -->
+            <div class="form-field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="4" placeholder="Reservation request or questions..." required></textarea>
+              <span class="error" id="error-message"></span>
+            </div>
+
+            <button class="btn btn-primary" type="submit">Send Message</button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="contact-info">
+          <div class="info-card">
+            <h3 id="visit">Visit Us</h3>
+            <p>123 Via Roma, Downtown<br>Springfield, USA</p>
+            <p><a class="link" href="https://maps.google.com/?q=123+Via+Roma+Springfield" target="_blank" rel="noopener">Open in Google Maps</a></p>
+          </div>
+
+          <div class="info-card">
+            <h3 style="color:black;">Hours</h3>
+            <ul class="hours">
+              <li><span>Mon–Thu</span><span>11:00 – 22:00</span></li>
+              <li><span>Fri–Sat</span><span>11:00 – 23:00</span></li>
+              <li><span>Sunday</span><span>12:00 – 21:00</span></li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3 style="color: black;">Contact</h3>
+            <p>Phone: <a class="link" href="tel:+15551234567">(555) 123-4567</a></p>
+            <p>Email: <a class="link" href="mailto:hello@bellapizza.com">hello@bellapizza.com</a></p>
+            <div class="socials" aria-label="Social media">
+              <a class="social" href="#" aria-label="Instagram">📸</a>
+              <a class="social" href="#" aria-label="Facebook">👍</a>
+              <a class="social" href="#" aria-label="TikTok">🎵</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ✅ Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <strong>Bella Pizza</strong>
+        <p>Made with ❤️ in our wood-fired oven.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <p class="copyright">© <span id="year"></span> Bella Pizza. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ✅ Main JavaScript file -->
+  <script src="index.js"></script>
+</body>
+</html>

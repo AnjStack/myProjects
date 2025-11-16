@@ -1,0 +1,3331 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+    />
+    <title>Modern Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+      }
+
+      .gradient-bg {
+        background: linear-gradient(
+          135deg,
+          #0a0a0f 0%,
+          #1a1a2e 50%,
+          #16213e 100%
+        );
+      }
+
+      .gradient-text {
+        background: linear-gradient(
+          135deg,
+          #8b5cf6 0%,
+          #06b6d4 50%,
+          #10b981 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .card-hover {
+        transition: all 0.3s ease;
+        border: 1px solid rgba(139, 92, 246, 0.2);
+        background: linear-gradient(
+          135deg,
+          rgba(26, 26, 46, 0.8) 0%,
+          rgba(22, 33, 62, 0.6) 100%
+        );
+        backdrop-filter: blur(10px);
+      }
+
+      .card-hover:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(139, 92, 246, 0.3);
+        border-color: rgba(139, 92, 246, 0.5);
+      }
+
+      .smooth-scroll {
+        scroll-behavior: smooth;
+      }
+
+      .section-divider {
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(139, 92, 246, 0.5),
+          transparent
+        );
+      }
+
+      .professional-button {
+        transition: all 0.3s ease;
+        border: 2px solid;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .professional-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
+      }
+
+      .gradient-border {
+        background: linear-gradient(135deg, #8b5cf6, #06b6d4, #10b981);
+        padding: 2px;
+        border-radius: 8px;
+      }
+
+      .glow-effect {
+        box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+      }
+
+      /* Enhanced Animations */
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-20px) rotate(5deg);
+        }
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: translate(-50%, -50%) scale(1);
+          opacity: 0.7;
+        }
+        50% {
+          transform: translate(-50%, -50%) scale(1.1);
+          opacity: 1;
+        }
+      }
+
+      @keyframes gridMove {
+        0% {
+          transform: translate(0, 0);
+        }
+        100% {
+          transform: translate(50px, 50px);
+        }
+      }
+
+      @keyframes particleFloat {
+        0% {
+          transform: translateY(100vh) rotate(0deg);
+          opacity: 0;
+        }
+        10% {
+          opacity: 1;
+        }
+        90% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-100vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      @keyframes badgeGlow {
+        0%,
+        100% {
+          box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+        }
+        50% {
+          box-shadow: 0 0 30px rgba(139, 92, 246, 0.6),
+            0 0 40px rgba(6, 182, 212, 0.3);
+        }
+      }
+
+      @keyframes shimmer {
+        0% {
+          left: -100%;
+        }
+        100% {
+          left: 100%;
+        }
+      }
+
+      @keyframes textReveal {
+        0% {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes underlineExpand {
+        0% {
+          width: 0;
+        }
+        100% {
+          width: 200px;
+        }
+      }
+
+      @keyframes slideInUp {
+        0% {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes slideInRight {
+        0% {
+          opacity: 0;
+          transform: translateX(50px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes buttonPulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.02);
+        }
+      }
+
+      @keyframes buttonShimmer {
+        0% {
+          left: -100%;
+        }
+        50% {
+          left: 100%;
+        }
+        100% {
+          left: 100%;
+        }
+      }
+
+      @keyframes cardShimmer {
+        0%,
+        100% {
+          transform: translateX(-100%) skewX(-15deg);
+        }
+        50% {
+          transform: translateX(200%) skewX(-15deg);
+        }
+      }
+
+      @keyframes avatarGlow {
+        0%,
+        100% {
+          box-shadow: 0 0 30px rgba(139, 92, 246, 0.4);
+        }
+        50% {
+          box-shadow: 0 0 50px rgba(139, 92, 246, 0.8),
+            0 0 70px rgba(6, 182, 212, 0.4);
+        }
+      }
+
+      @keyframes avatarBounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-5px);
+        }
+      }
+
+      @keyframes statusPulse {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.7;
+          transform: scale(1.1);
+        }
+      }
+
+      @keyframes titleGlow {
+        0%,
+        100% {
+          text-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
+        }
+        50% {
+          text-shadow: 0 0 30px rgba(139, 92, 246, 0.8),
+            0 0 40px rgba(6, 182, 212, 0.4);
+        }
+      }
+
+      @keyframes iconBounce {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-3px) rotate(5deg);
+        }
+      }
+
+      @keyframes skillFloat {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-2px);
+        }
+      }
+
+      @keyframes blink {
+        0%,
+        50% {
+          opacity: 1;
+        }
+        51%,
+        100% {
+          opacity: 0;
+        }
+      }
+
+      /* Responsive Styles */
+      @media (max-width: 1024px) {
+        .nav-links {
+          display: none;
+        }
+
+        .hamburger {
+          display: block;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .grid-cols-2 {
+          grid-template-columns: 1fr;
+        }
+
+        .text-4xl {
+          font-size: 2rem;
+        }
+
+        .px-8 {
+          padding-left: 1rem;
+          padding-right: 1rem;
+        }
+
+        .gap-20 {
+          gap: 2rem;
+        }
+
+        .stat-group {
+          flex-direction: column;
+          gap: 2rem;
+        }
+
+        .professional-card {
+          margin-top: 3rem;
+        }
+
+        .timeline-container .w-5/12 {
+          width: 100%;
+        }
+
+        .timeline-dot {
+          display: none;
+        }
+
+        .timeline-line {
+          display: none;
+        }
+
+        .justify-start,
+        .justify-end {
+          justify-content: center;
+        }
+
+        .pl-8,
+        .pr-8 {
+          padding-left: 0;
+          padding-right: 0;
+        }
+      }
+
+      @media (max-width: 640px) {
+        /* Typography */
+        h1 {
+          font-size: clamp(2rem, 8vw, 3rem) !important;
+        }
+        h2 {
+          font-size: clamp(1.5rem, 6vw, 2rem) !important;
+        }
+        h3 {
+          font-size: clamp(1.2rem, 5vw, 1.5rem) !important;
+        }
+        p {
+          font-size: clamp(0.875rem, 4vw, 1rem) !important;
+        }
+
+        /* Sections Padding */
+        section {
+          padding-top: 3rem !important;
+          padding-bottom: 3rem !important;
+        }
+
+        .px-8 {
+          padding-left: 1rem !important;
+          padding-right: 1rem !important;
+        }
+
+        /* Stats Section */
+        .stat-group {
+          display: grid !important;
+          grid-template-columns: 1fr !important;
+          gap: 1.5rem !important;
+        }
+
+        /* Skills Cards */
+        .skills-grid {
+          grid-template-columns: 1fr !important;
+        }
+
+        /* Experience Timeline */
+        .timeline-container .w-5/12 {
+          width: 100% !important;
+          padding: 0 !important;
+        }
+
+        .timeline-dot,
+        .timeline-line {
+          display: none !important;
+        }
+
+        /* Contact Section */
+        .contact-grid {
+          grid-template-columns: 1fr !important;
+        }
+
+        /* Footer */
+        .footer-links {
+          display: grid !important;
+          grid-template-columns: repeat(2, 1fr) !important;
+          gap: 1rem !important;
+          text-align: center !important;
+        }
+
+        /* Hero Section */
+        .hero-content {
+          padding-top: 6rem !important;
+        }
+
+        .hello-badge {
+          width: 100% !important;
+          text-align: center !important;
+        }
+
+        /* Professional Card */
+        .professional-card {
+          margin-top: 2rem !important;
+          padding: 1rem !important;
+        }
+
+        /* Project Cards */
+        .project-card {
+          min-height: auto !important;
+        }
+
+        /* Testimonial Cards */
+        .testimonial-card {
+          padding: 1rem !important;
+        }
+
+        /* Mobile Menu Enhancements */
+        .mobile-menu {
+          width: 100% !important;
+          max-width: none !important;
+          padding: 2rem 1rem !important;
+        }
+
+        .mobile-link {
+          font-size: 1.25rem !important;
+          padding: 1rem !important;
+          text-align: center !important;
+          border-bottom: 1px solid rgba(139, 92, 246, 0.2) !important;
+        }
+
+        /* Button Adjustments */
+        .professional-button {
+          width: 100% !important;
+          min-width: 0 !important;
+          padding: 1rem !important;
+        }
+
+        /* Grid Layouts */
+        .lg\:grid-cols-2,
+        .lg\:grid-cols-3,
+        .lg\:grid-cols-4 {
+          grid-template-columns: 1fr !important;
+        }
+
+        /* Animations */
+        .card-hover:hover {
+          transform: translateY(-4px) !important;
+        }
+
+        /* Navigation */
+        .nav-container {
+          padding: 0.5rem 1rem !important;
+        }
+
+        .nav-brand {
+          font-size: 1.25rem !important;
+        }
+
+        /* Contact Info */
+        .contact-info {
+          flex-direction: column !important;
+          align-items: flex-start !important;
+        }
+
+        /* Skills Tags */
+        .skills-tags {
+          justify-content: center !important;
+        }
+
+        .skill-tag {
+          font-size: 0.75rem !important;
+          padding: 0.25rem 0.5rem !important;
+        }
+      }
+
+      /* Additional Touch Optimizations */
+      @media (hover: none) {
+        .card-hover {
+          transform: none !important;
+          transition: none !important;
+        }
+
+        .professional-button {
+          tap-highlight-color: transparent !important;
+          -webkit-tap-highlight-color: transparent !important;
+        }
+
+        a,
+        button {
+          min-height: 44px !important;
+          min-width: 44px !important;
+        }
+      }
+
+      /* Improved Scrolling */
+      @media (max-width: 640px) {
+        .smooth-scroll {
+          scroll-padding-top: 4rem !important;
+        }
+
+        ::-webkit-scrollbar {
+          width: 4px !important;
+        }
+
+        ::-webkit-scrollbar-thumb {
+          background: rgba(139, 92, 246, 0.3) !important;
+          border-radius: 4px !important;
+        }
+      }
+
+      /* Navbar Styles */
+      .nav-container {
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+        background: rgba(26, 26, 46, 0.8);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+      }
+
+      .nav-wrapper {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 1rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .mobile-nav {
+        display: none;
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 250px;
+        height: 100vh;
+        background: rgba(26, 26, 46, 0.95);
+        backdrop-filter: blur(10px);
+        padding: 2rem;
+        transition: 0.3s ease;
+      }
+
+      .mobile-nav.active {
+        right: 0;
+      }
+
+      .mobile-nav a {
+        display: block;
+        padding: 1rem;
+        color: #fff;
+        text-decoration: none;
+        border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+        transition: 0.3s;
+      }
+
+      .mobile-nav a:hover {
+        background: rgba(139, 92, 246, 0.1);
+        padding-left: 1.5rem;
+      }
+
+      .hamburger {
+        display: none;
+        cursor: pointer;
+        border: none;
+        background: none;
+        padding: 0.5rem;
+      }
+
+      .hamburger span {
+        display: block;
+        width: 25px;
+        height: 2px;
+        background: #fff;
+        margin: 5px 0;
+        transition: 0.3s;
+      }
+
+      .overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(3px);
+        opacity: 0;
+        transition: 0.3s;
+      }
+
+      .overlay.active {
+        opacity: 1;
+      }
+
+      @media (max-width: 768px) {
+        .nav-links {
+          display: none;
+        }
+
+        .hamburger {
+          display: block;
+        }
+
+        .mobile-nav {
+          display: block;
+        }
+      }
+
+      /* Enhanced Animations */
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-20px) rotate(5deg);
+        }
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: translate(-50%, -50%) scale(1);
+          opacity: 0.7;
+        }
+        50% {
+          transform: translate(-50%, -50%) scale(1.1);
+          opacity: 1;
+        }
+      }
+
+      @keyframes gridMove {
+        0% {
+          transform: translate(0, 0);
+        }
+        100% {
+          transform: translate(50px, 50px);
+        }
+      }
+
+      @keyframes particleFloat {
+        0% {
+          transform: translateY(100vh) rotate(0deg);
+          opacity: 0;
+        }
+        10% {
+          opacity: 1;
+        }
+        90% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-100vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      @keyframes badgeGlow {
+        0%,
+        100% {
+          box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+        }
+        50% {
+          box-shadow: 0 0 30px rgba(139, 92, 246, 0.6),
+            0 0 40px rgba(6, 182, 212, 0.3);
+        }
+      }
+
+      @keyframes shimmer {
+        0% {
+          left: -100%;
+        }
+        100% {
+          left: 100%;
+        }
+      }
+
+      @keyframes textReveal {
+        0% {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes underlineExpand {
+        0% {
+          width: 0;
+        }
+        100% {
+          width: 200px;
+        }
+      }
+
+      @keyframes slideInUp {
+        0% {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes slideInRight {
+        0% {
+          opacity: 0;
+          transform: translateX(50px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes buttonPulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.02);
+        }
+      }
+
+      @keyframes buttonShimmer {
+        0% {
+          left: -100%;
+        }
+        50% {
+          left: 100%;
+        }
+        100% {
+          left: 100%;
+        }
+      }
+
+      @keyframes cardShimmer {
+        0%,
+        100% {
+          transform: translateX(-100%) skewX(-15deg);
+        }
+        50% {
+          transform: translateX(200%) skewX(-15deg);
+        }
+      }
+
+      @keyframes avatarGlow {
+        0%,
+        100% {
+          box-shadow: 0 0 30px rgba(139, 92, 246, 0.4);
+        }
+        50% {
+          box-shadow: 0 0 50px rgba(139, 92, 246, 0.8),
+            0 0 70px rgba(6, 182, 212, 0.4);
+        }
+      }
+
+      @keyframes avatarBounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-5px);
+        }
+      }
+
+      @keyframes statusPulse {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.7;
+          transform: scale(1.1);
+        }
+      }
+
+      @keyframes titleGlow {
+        0%,
+        100% {
+          text-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
+        }
+        50% {
+          text-shadow: 0 0 30px rgba(139, 92, 246, 0.8),
+            0 0 40px rgba(6, 182, 212, 0.4);
+        }
+      }
+
+      @keyframes iconBounce {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-3px) rotate(5deg);
+        }
+      }
+
+      @keyframes skillFloat {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-2px);
+        }
+      }
+
+      @keyframes blink {
+        0%,
+        50% {
+          opacity: 1;
+        }
+        51%,
+        100% {
+          opacity: 0;
+        }
+      }
+
+      /* Responsive Styles */
+      @media (max-width: 1024px) {
+        .nav-links {
+          display: none;
+        }
+
+        .hamburger {
+          display: block;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .grid-cols-2 {
+          grid-template-columns: 1fr;
+        }
+
+        .text-4xl {
+          font-size: 2rem;
+        }
+
+        .px-8 {
+          padding-left: 1rem;
+          padding-right: 1rem;
+        }
+
+        .gap-20 {
+          gap: 2rem;
+        }
+
+        .stat-group {
+          flex-direction: column;
+          gap: 2rem;
+        }
+
+        .professional-card {
+          margin-top: 3rem;
+        }
+
+        .timeline-container .w-5/12 {
+          width: 100%;
+        }
+
+        .timeline-dot {
+          display: none;
+        }
+
+        .timeline-line {
+          display: none;
+        }
+
+        .justify-start,
+        .justify-end {
+          justify-content: center;
+        }
+
+        .pl-8,
+        .pr-8 {
+          padding-left: 0;
+          padding-right: 0;
+        }
+      }
+
+      @media (max-width: 640px) {
+        /* Typography */
+        h1 {
+          font-size: clamp(2rem, 8vw, 3rem) !important;
+        }
+        h2 {
+          font-size: clamp(1.5rem, 6vw, 2rem) !important;
+        }
+        h3 {
+          font-size: clamp(1.2rem, 5vw, 1.5rem) !important;
+        }
+        p {
+          font-size: clamp(0.875rem, 4vw, 1rem) !important;
+        }
+
+        /* Sections Padding */
+        section {
+          padding-top: 3rem !important;
+          padding-bottom: 3rem !important;
+        }
+
+        .px-8 {
+          padding-left: 1rem !important;
+          padding-right: 1rem !important;
+        }
+
+        /* Stats Section */
+        .stat-group {
+          display: grid !important;
+          grid-template-columns: 1fr !important;
+          gap: 1.5rem !important;
+        }
+
+        /* Skills Cards */
+        .skills-grid {
+          grid-template-columns: 1fr !important;
+        }
+
+        /* Experience Timeline */
+        .timeline-container .w-5/12 {
+          width: 100% !important;
+          padding: 0 !important;
+        }
+
+        .timeline-dot,
+        .timeline-line {
+          display: none !important;
+        }
+
+        /* Contact Section */
+        .contact-grid {
+          grid-template-columns: 1fr !important;
+        }
+
+        /* Footer */
+        .footer-links {
+          display: grid !important;
+          grid-template-columns: repeat(2, 1fr) !important;
+          gap: 1rem !important;
+          text-align: center !important;
+        }
+
+        /* Hero Section */
+        .hero-content {
+          padding-top: 6rem !important;
+        }
+
+        .hello-badge {
+          width: 100% !important;
+          text-align: center !important;
+        }
+
+        /* Professional Card */
+        .professional-card {
+          margin-top: 2rem !important;
+          padding: 1rem !important;
+        }
+
+        /* Project Cards */
+        .project-card {
+          min-height: auto !important;
+        }
+
+        /* Testimonial Cards */
+        .testimonial-card {
+          padding: 1rem !important;
+        }
+
+        /* Mobile Menu Enhancements */
+        .mobile-menu {
+          width: 100% !important;
+          max-width: none !important;
+          padding: 2rem 1rem !important;
+        }
+
+        .mobile-link {
+          font-size: 1.25rem !important;
+          padding: 1rem !important;
+          text-align: center !important;
+          border-bottom: 1px solid rgba(139, 92, 246, 0.2) !important;
+        }
+
+        /* Button Adjustments */
+        .professional-button {
+          width: 100% !important;
+          min-width: 0 !important;
+          padding: 1rem !important;
+        }
+
+        /* Grid Layouts */
+        .lg\:grid-cols-2,
+        .lg\:grid-cols-3,
+        .lg\:grid-cols-4 {
+          grid-template-columns: 1fr !important;
+        }
+
+        /* Animations */
+        .card-hover:hover {
+          transform: translateY(-4px) !important;
+        }
+
+        /* Navigation */
+        .nav-container {
+          padding: 0.5rem 1rem !important;
+        }
+
+        .nav-brand {
+          font-size: 1.25rem !important;
+        }
+
+        /* Contact Info */
+        .contact-info {
+          flex-direction: column !important;
+          align-items: flex-start !important;
+        }
+
+        /* Skills Tags */
+        .skills-tags {
+          justify-content: center !important;
+        }
+
+        .skill-tag {
+          font-size: 0.75rem !important;
+          padding: 0.25rem 0.5rem !important;
+        }
+      }
+
+      /* Additional Touch Optimizations */
+      @media (hover: none) {
+        .card-hover {
+          transform: none !important;
+          transition: none !important;
+        }
+
+        .professional-button {
+          tap-highlight-color: transparent !important;
+          -webkit-tap-highlight-color: transparent !important;
+        }
+
+        a,
+        button {
+          min-height: 44px !important;
+          min-width: 44px !important;
+        }
+      }
+
+      /* Improved Scrolling */
+      @media (max-width: 640px) {
+        .smooth-scroll {
+          scroll-padding-top: 4rem !important;
+        }
+
+        ::-webkit-scrollbar {
+          width: 4px !important;
+        }
+
+        ::-webkit-scrollbar-thumb {
+          background: rgba(139, 92, 246, 0.3) !important;
+          border-radius: 4px !important;
+        }
+      }
+
+      /* Navbar Styles */
+      .nav-container {
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+        background: rgba(26, 26, 46, 0.8);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+      }
+
+      .nav-wrapper {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 1rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .mobile-nav {
+        display: none;
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 250px;
+        height: 100vh;
+        background: rgba(26, 26, 46, 0.95);
+        backdrop-filter: blur(10px);
+        padding: 2rem;
+        transition: 0.3s ease;
+      }
+
+      .mobile-nav.active {
+        right: 0;
+      }
+
+      .mobile-nav a {
+        display: block;
+        padding: 1rem;
+        color: #fff;
+        text-decoration: none;
+        border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+        transition: 0.3s;
+      }
+
+      .mobile-nav a:hover {
+        background: rgba(139, 92, 246, 0.1);
+        padding-left: 1.5rem;
+      }
+
+      .hamburger {
+        display: none;
+        cursor: pointer;
+        border: none;
+        background: none;
+        padding: 0.5rem;
+      }
+
+      .hamburger span {
+        display: block;
+        width: 25px;
+        height: 2px;
+        background: #fff;
+        margin: 5px 0;
+        transition: 0.3s;
+      }
+
+      .overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(3px);
+        opacity: 0;
+        transition: 0.3s;
+      }
+
+      .overlay.active {
+        opacity: 1;
+      }
+
+      @media (max-width: 768px) {
+        .nav-links {
+          display: none;
+        }
+
+        .hamburger {
+          display: block;
+        }
+
+        .mobile-nav {
+          display: block;
+        }
+      }
+
+      /* Enhanced Animations */
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-20px) rotate(5deg);
+        }
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: translate(-50%, -50%) scale(1);
+          opacity: 0.7;
+        }
+        50% {
+          transform: translate(-50%, -50%) scale(1.1);
+          opacity: 1;
+        }
+      }
+
+      @keyframes gridMove {
+        0% {
+          transform: translate(0, 0);
+        }
+        100% {
+          transform: translate(50px, 50px);
+        }
+      }
+
+      @keyframes particleFloat {
+        0% {
+          transform: translateY(100vh) rotate(0deg);
+          opacity: 0;
+        }
+        10% {
+          opacity: 1;
+        }
+        90% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-100vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      @keyframes badgeGlow {
+        0%,
+        100% {
+          box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+        }
+        50% {
+          box-shadow: 0 0 30px rgba(139, 92, 246, 0.6),
+            0 0 40px rgba(6, 182, 212, 0.3);
+        }
+      }
+
+      @keyframes shimmer {
+        0% {
+          left: -100%;
+        }
+        100% {
+          left: 100%;
+        }
+      }
+
+      @keyframes textReveal {
+        0% {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes underlineExpand {
+        0% {
+          width: 0;
+        }
+        100% {
+          width: 200px;
+        }
+      }
+
+      @keyframes slideInUp {
+        0% {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes slideInRight {
+        0% {
+          opacity: 0;
+          transform: translateX(50px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes buttonPulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.02);
+        }
+      }
+
+      @keyframes buttonShimmer {
+        0% {
+          left: -100%;
+        }
+        50% {
+          left: 100%;
+        }
+        100% {
+          left: 100%;
+        }
+      }
+
+      @keyframes cardShimmer {
+        0%,
+        100% {
+          transform: translateX(-100%) skewX(-15deg);
+        }
+        50% {
+          transform: translateX(200%) skewX(-15deg);
+        }
+      }
+
+      @keyframes avatarGlow {
+        0%,
+        100% {
+          box-shadow: 0 0 30px rgba(139, 92, 246, 0.4);
+        }
+        50% {
+          box-shadow: 0 0 50px rgba(139, 92, 246, 0.8),
+            0 0 70px rgba(6, 182, 212, 0.4);
+        }
+      }
+
+      @keyframes avatarBounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-5px);
+        }
+      }
+
+      @keyframes statusPulse {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.7;
+          transform: scale(1.1);
+        }
+      }
+
+      @keyframes titleGlow {
+        0%,
+        100% {
+          text-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
+        }
+        50% {
+          text-shadow: 0 0 30px rgba(139, 92, 246, 0.8),
+            0 0 40px rgba(6, 182, 212, 0.4);
+        }
+      }
+
+      @keyframes iconBounce {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-3px) rotate(5deg);
+        }
+      }
+
+      @keyframes skillFloat {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-2px);
+        }
+      }
+
+      @keyframes blink {
+        0%,
+        50% {
+          opacity: 1;
+        }
+        51%,
+        100% {
+          opacity: 0;
+        }
+      }
+
+      /* Responsive Styles */
+      @media (max-width: 1024px) {
+        .nav-links {
+          display: none;
+        }
+
+        .hamburger {
+          display: block;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .grid-cols-2 {
+          grid-template-columns: 1fr;
+        }
+
+        .text-4xl {
+          font-size: 2rem;
+        }
+
+        .px-8 {
+          padding-left: 1rem;
+          padding-right: 1rem;
+        }
+
+        .gap-20 {
+          gap: 2rem;
+        }
+
+        .stat-group {
+          flex-direction: column;
+          gap: 2rem;
+        }
+
+        .professional-card {
+          margin-top: 3rem;
+        }
+
+        .timeline-container .w-5/12 {
+          width: 100%;
+        }
+
+        .timeline-dot {
+          display: none;
+        }
+
+        .timeline-line {
+          display: none;
+        }
+
+        .justify-start,
+        .justify-end {
+          justify-content: center;
+        }
+
+        .pl-8,
+        .pr-8 {
+          padding-left: 0;
+          padding-right: 0;
+        }
+      }
+
+      @media (max-width: 640px) {
+        /* Typography */
+        h1 {
+          font-size: clamp(2rem, 8vw, 3rem) !important;
+        }
+        h2 {
+          font-size: clamp(1.5rem, 6vw, 2rem) !important;
+        }
+        h3 {
+          font-size: clamp(1.2rem, 5vw, 1.5rem) !important;
+        }
+        p {
+          font-size: clamp(0.875rem, 4vw, 1rem) !important;
+        }
+
+        /* Sections Padding */
+        section {
+          padding-top: 3rem !important;
+          padding-bottom: 3rem !important;
+        }
+
+        .px-8 {
+          padding-left: 1rem !important;
+          padding-right: 1rem !important;
+        }
+
+        /* Stats Section */
+        .stat-group {
+          display: grid !important;
+          grid-template-columns: 1fr !important;
+          gap: 1.5rem !important;
+        }
+
+        /* Skills Cards */
+        .skills-grid {
+          grid-template-columns: 1fr !important;
+        }
+
+        /* Experience Timeline */
+        .timeline-container .w-5/12 {
+          width: 100% !important;
+          padding: 0 !important;
+        }
+
+        .timeline-dot,
+        .timeline-line {
+          display: none !important;
+        }
+
+        /* Contact Section */
+        .contact-grid {
+          grid-template-columns: 1fr !important;
+        }
+
+        /* Footer */
+        .footer-links {
+          display: grid !important;
+          grid-template-columns: repeat(2, 1fr) !important;
+          gap: 1rem !important;
+          text-align: center !important;
+        }
+
+        /* Hero Section */
+        .hero-content {
+          padding-top: 6rem !important;
+        }
+
+        .hello-badge {
+          width: 100% !important;
+          text-align: center !important;
+        }
+
+        /* Professional Card */
+        .professional-card {
+          margin-top: 2rem !important;
+          padding: 1rem !important;
+        }
+
+        /* Project Cards */
+        .project-card {
+          min-height: auto !important;
+        }
+
+        /* Testimonial Cards */
+        .testimonial-card {
+          padding: 1rem !important;
+        }
+
+        /* Mobile Menu Enhancements */
+        .mobile-menu {
+          width: 100% !important;
+          max-width: none !important;
+          padding: 2rem 1rem !important;
+        }
+
+        .mobile-link {
+          font-size: 1.25rem !important;
+          padding: 1rem !important;
+          text-align: center !important;
+          border-bottom: 1px solid rgba(139, 92, 246, 0.2) !important;
+        }
+
+        /* Button Adjustments */
+        .professional-button {
+          width: 100% !important;
+          min-width: 0 !important;
+          padding: 1rem !important;
+        }
+
+        /* Grid Layouts */
+        .lg\:grid-cols-2,
+        .lg\:grid-cols-3,
+        .lg\:grid-cols-4 {
+          grid-template-columns: 1fr !important;
+        }
+
+        /* Animations */
+        .card-hover:hover {
+          transform: translateY(-4px) !important;
+        }
+
+        /* Navigation */
+        .nav-container {
+          padding: 0.5rem 1rem !important;
+        }
+
+        .nav-brand {
+          font-size: 1.25rem !important;
+        }
+
+        /* Contact Info */
+        .contact-info {
+          flex-direction: column !important;
+          align-items: flex-start !important;
+        }
+
+        /* Skills Tags */
+        .skills-tags {
+          justify-content: center !important;
+        }
+
+        .skill-tag {
+          font-size: 0.75rem !important;
+          padding: 0.25rem 0.5rem !important;
+        }
+      }
+
+      /* Additional Touch Optimizations */
+      @media (hover: none) {
+        .card-hover {
+          transform: none !important;
+          transition: none !important;
+        }
+
+        .professional-button {
+          tap-highlight-color: transparent !important;
+          -webkit-tap-highlight-color: transparent !important;
+        }
+
+        a,
+        button {
+          min-height: 44px !important;
+          min-width: 44px !important;
+        }
+      }
+
+      /* Improved Scrolling */
+      @media (max-width: 640px) {
+        .smooth-scroll {
+          scroll-padding-top: 4rem !important;
+        }
+
+        ::-webkit-scrollbar {
+          width: 4px !important;
+        }
+
+        ::-webkit-scrollbar-thumb {
+          background: rgba(139, 92, 246, 0.3) !important;
+          border-radius: 4px !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="smooth-scroll">
+    <div id="portfolio-container" class="min-h-full"></div>
+    <script>
+      let config = {
+        background_color: "#0a0a0f",
+        surface_color: "#1a1a2e",
+        text_color: "#ffffff",
+        primary_action_color: "#8b5cf6",
+        secondary_action_color: "#a1a1aa",
+        font_family: "Inter",
+        font_size: 16,
+        name: "Alex Johnson",
+        tagline: "Creative Developer & Designer",
+        about_title: "About Me",
+        about_text:
+          "I'm a passionate developer who loves creating beautiful and functional web experiences. With expertise in modern web technologies, I bring ideas to life through clean code and thoughtful design.",
+        projects_title: "Featured Projects",
+        contact_title: "Get In Touch",
+        contact_email: "hello@alexjohnson.com",
+      };
+
+      const defaultConfig = { ...config };
+
+      async function onConfigChange(newConfig) {
+        config = { ...defaultConfig, ...newConfig };
+
+        const container = document.getElementById("portfolio-container");
+        if (!container) return; // Add safety check
+
+        const customFont = config.font_family || defaultConfig.font_family;
+        const baseSize = config.font_size || defaultConfig.font_size;
+        const baseFontStack = "system-ui, -apple-system, sans-serif";
+
+        const backgroundColor =
+          config.background_color || defaultConfig.background_color;
+        const surfaceColor =
+          config.surface_color || defaultConfig.surface_color;
+        const textColor = config.text_color || defaultConfig.text_color;
+        const primaryColor =
+          config.primary_action_color || defaultConfig.primary_action_color;
+        const secondaryColor =
+          config.secondary_action_color || defaultConfig.secondary_action_color;
+
+        container.style.fontFamily = `${customFont}, ${baseFontStack}`;
+        container.style.backgroundColor = backgroundColor;
+        container.style.color = textColor;
+
+        container.innerHTML = `
+        <!-- Navigation -->
+        <nav class="nav-container">
+      <div class="nav-wrapper">
+        <a href="#" class="gradient-text text-xl font-bold">
+          Alex Johnson
+        </a>
+        
+        <div class="nav-links hidden md:flex items-center gap-8">
+          <a href="#home" class="nav-link">Home</a>
+          <a href="#about" class="nav-link">About</a>
+          <a href="#services" class="nav-link">Services</a>
+          <a href="#portfolio" class="nav-link">Portfolio</a>
+          <a href="#experience" class="nav-link">Experience</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </div>
+
+        <button class="hamburger" onclick="toggleMenu()">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-nav">
+      <a href="#home" onclick="toggleMenu()">Home</a>
+      <a href="#about" onclick="toggleMenu()">About</a>
+      <a href="#services" onclick="toggleMenu()">Services</a>
+      <a href="#portfolio" onclick="toggleMenu()">Portfolio</a>
+      <a href="#experience" onclick="toggleMenu()">Experience</a>
+      <a href="#contact" onclick="toggleMenu()">Contact</a>
+    </div>
+
+    <div class="overlay" onclick="toggleMenu()"></div>
+
+        <!-- Hero Section -->
+        <section id="home" class="min-h-full flex items-center px-8 gradient-bg relative overflow-hidden" style="padding-top: 120px;">
+          <!-- Enhanced Animated Background -->
+          <div class="absolute inset-0 opacity-40">
+            <!-- Floating Orbs with Animation -->
+            <div id="orb1" style="position: absolute; top: 15%; left: 8%; width: 350px; height: 350px; background: radial-gradient(circle, rgba(139, 92, 246, 0.4) 0%, rgba(139, 92, 246, 0.1) 40%, transparent 70%); border-radius: 50%; filter: blur(50px); animation: float 8s ease-in-out infinite;"></div>
+            <div id="orb2" style="position: absolute; bottom: 15%; right: 8%; width: 450px; height: 450px; background: radial-gradient(circle, rgba(6, 182, 212, 0.3) 0%, rgba(6, 182, 212, 0.1) 40%, transparent 70%); border-radius: 50%; filter: blur(70px); animation: float 10s ease-in-out infinite reverse;"></div>
+            <div id="orb3" style="position: absolute; top: 50%; left: 50%; width: 200px; height: 200px; background: radial-gradient(circle, rgba(16, 185, 129, 0.25) 0%, transparent 70%); border-radius: 50%; filter: blur(40px); animation: pulse 6s ease-in-out infinite; transform: translate(-50%, -50%);"></div>
+            
+            <!-- Animated Grid Pattern -->
+            <div style="position: absolute; inset: 0; background-image: radial-gradient(circle at 1px 1px, rgba(139, 92, 246, 0.15) 1px, transparent 0); background-size: 50px 50px; animation: gridMove 20s linear infinite;"></div>
+            
+            <!-- Floating Particles -->
+            <div class="particles-container" style="position: absolute; inset: 0; pointer-events: none;">
+              ${Array.from(
+                { length: 15 },
+                (_, i) => `
+                <div class="particle" style="
+                  position: absolute;
+                  width: ${Math.random() * 4 + 2}px;
+                  height: ${Math.random() * 4 + 2}px;
+                  background: linear-gradient(45deg, rgba(139, 92, 246, 0.8), rgba(6, 182, 212, 0.6));
+                  border-radius: 50%;
+                  left: ${Math.random() * 100}%;
+                  top: ${Math.random() * 100}%;
+                  animation: particleFloat ${
+                    Math.random() * 10 + 15
+                  }s linear infinite;
+                  animation-delay: ${Math.random() * 5}s;
+                "></div>
+              `
+              ).join("")}
+            </div>
+          </div>
+          
+          <div class="max-w-7xl mx-auto w-full relative z-10">
+            <div class="grid lg:grid-cols-2 gap-20 items-center">
+              
+              <!-- Left Side - Enhanced Main Content -->
+              <div class="space-y-10">
+                <div class="space-y-8">
+                  <!-- Animated Hello Badge -->
+                  <div class="inline-block">
+                    <div class="hello-badge" style="
+                      background: linear-gradient(135deg, rgba(139, 92, 246, 0.2) 0%, rgba(6, 182, 212, 0.1) 100%);
+                      border: 1px solid rgba(139, 92, 246, 0.3);
+                      padding: 12px 24px;
+                      border-radius: 50px;
+                      backdrop-filter: blur(20px);
+                      animation: badgeGlow 3s ease-in-out infinite;
+                      position: relative;
+                      overflow: hidden;
+                    ">
+                      <div style="
+                        position: absolute;
+                        top: 0;
+                        left: -100%;
+                        width: 100%;
+                        height: 100%;
+                        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+                        animation: shimmer 2s infinite;
+                      "></div>
+                      <div class="gradient-text" style="font-size: ${
+                        baseSize * 0.95
+                      }px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; position: relative; z-index: 1;">
+                        👋 Hello, I'm
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- Animated Name with Typewriter Effect -->
+                  <div class="name-container" style="position: relative;">
+                    <h1 id="typewriter-name" class="gradient-text glow-effect" style="
+                      font-size: ${baseSize * 4.5}px; 
+                      font-weight: 900; 
+                      line-height: 1.1; 
+                      letter-spacing: -0.02em; 
+                      margin-bottom: 1.5rem;
+                      text-shadow: 0 0 30px rgba(139, 92, 246, 0.5);
+                      min-height: ${baseSize * 4.5 * 1.1}px;
+                    ">
+                      <span id="typed-name"></span><span id="name-cursor" style="
+                        animation: blink 1s infinite;
+                        color: ${primaryColor};
+                        font-weight: 300;
+                      ">|</span>
+                    </h1>
+                    <!-- Animated Underline -->
+                    <div id="name-underline" style="
+                      position: absolute;
+                      bottom: 10px;
+                      left: 0;
+                      height: 4px;
+                      background: linear-gradient(90deg, ${primaryColor}, #06b6d4, #10b981);
+                      border-radius: 2px;
+                      width: 0;
+                      opacity: 0;
+                    "></div>
+                  </div>
+                  
+                  <!-- Enhanced Tagline with Infinite Typewriter Animation -->
+                  <div class="tagline-container" style="position: relative; overflow: hidden;">
+                    <p style="
+                      font-size: ${baseSize * 1.5}px; 
+                      line-height: 1.6; 
+                      color: ${textColor}; 
+                      font-weight: 600; 
+                      margin-bottom: 2rem;
+                      background: linear-gradient(135deg, ${textColor} 0%, rgba(139, 92, 246, 0.8) 100%);
+                      -webkit-background-clip: text;
+                      -webkit-text-fill-color: transparent;
+                      background-clip: text;
+                      min-height: ${baseSize * 1.5 * 1.6}px;
+                    ">
+                      I'm a <span id="infinite-typewriter" class="gradient-text" style="
+                        font-weight: 700;
+                        text-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
+                        position: relative;
+                      "></span><span id="infinite-cursor" style="
+                        animation: blink 1s infinite;
+                        color: ${primaryColor};
+                        font-weight: 300;
+                        margin-left: 2px;
+                      ">|</span>
+                    </p>
+                  </div>
+                  
+                  <!-- Enhanced Description -->
+                  <p style="
+                    font-size: ${baseSize * 1.2}px; 
+                    line-height: 1.8; 
+                    color: ${secondaryColor}; 
+                    max-width: 550px;
+                    animation: slideInUp 1s ease-out 0.6s both;
+                    position: relative;
+                  ">
+                    <span style="
+                      background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(6, 182, 212, 0.05) 100%);
+                      padding: 20px;
+                      border-radius: 12px;
+                      border-left: 4px solid ${primaryColor};
+                      display: block;
+                      backdrop-filter: blur(10px);
+                    ">
+                      Transforming ideas into exceptional digital experiences through innovative design and cutting-edge development. Let's build something amazing together! 🚀
+                    </span>
+                  </p>
+                </div>
+                
+                <!-- Enhanced Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-6" style="animation: slideInUp 1s ease-out 0.9s both;">
+                  <!-- Primary CTA with Enhanced Animation -->
+                  <div class="gradient-border" style="position: relative; overflow: hidden;">
+                    <a href="#contact" class="professional-button inline-block px-10 py-5 font-medium text-center" style="
+                      background: linear-gradient(135deg, ${primaryColor} 0%, #06b6d4 100%); 
+                      color: white; 
+                      font-size: ${baseSize * 1.1}px; 
+                      border: none; 
+                      border-radius: 12px; 
+                      text-decoration: none; 
+                      display: block; 
+                      min-width: 180px;
+                      position: relative;
+                      overflow: hidden;
+                      box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
+                      animation: buttonPulse 2s ease-in-out infinite;
+                    " onmouseover="
+                      this.style.background='linear-gradient(135deg, ${primaryColor}dd 0%, #06b6d4dd 100%)';
+                      this.style.transform='translateY(-3px) scale(1.05)';
+                      this.style.boxShadow='0 15px 40px rgba(139, 92, 246, 0.6)';
+                    " onmouseout="
+                      this.style.background='linear-gradient(135deg, ${primaryColor} 0%, #06b6d4 100%)';
+                      this.style.transform='translateY(0) scale(1)';
+                      this.style.boxShadow='0 10px 30px rgba(139, 92, 246, 0.4)';
+                    ">
+                      <span style="position: relative; z-index: 2;">🚀 Hire Me Now</span>
+                      <div style="
+                        position: absolute;
+                        top: 0;
+                        left: -100%;
+                        width: 100%;
+                        height: 100%;
+                        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+                        animation: buttonShimmer 3s infinite;
+                      "></div>
+                    </a>
+                  </div>
+                  
+                  <!-- Secondary CTA -->
+                  <a href="#portfolio" class="professional-button inline-block px-10 py-5 font-medium text-center" style="
+                    background: rgba(139, 92, 246, 0.1); 
+                    color: ${primaryColor}; 
+                    font-size: ${baseSize * 1.1}px; 
+                    border: 2px solid rgba(139, 92, 246, 0.3); 
+                    border-radius: 12px; 
+                    text-decoration: none; 
+                    backdrop-filter: blur(20px); 
+                    min-width: 180px;
+                    position: relative;
+                    overflow: hidden;
+                  " onmouseover="
+                    this.style.background='rgba(139, 92, 246, 0.2)'; 
+                    this.style.borderColor='rgba(139, 92, 246, 0.6)';
+                    this.style.transform='translateY(-2px)';
+                    this.style.boxShadow='0 10px 25px rgba(139, 92, 246, 0.3)';
+                  " onmouseout="
+                    this.style.background='rgba(139, 92, 246, 0.1)'; 
+                    this.style.borderColor='rgba(139, 92, 246, 0.3)';
+                    this.style.transform='translateY(0)';
+                    this.style.boxShadow='none';
+                  ">
+                    📁 View Portfolio
+                  </a>
+                </div>
+                
+                <!-- Enhanced Quick Stats with Counters -->
+                <div class="flex gap-12 pt-10" style="
+                  border-top: 1px solid rgba(139, 92, 246, 0.3);
+                  animation: slideInUp 1s ease-out 1.2s both;
+                ">
+                  <div class="stat-item" style="text-align: center; position: relative;">
+                    <div class="gradient-text counter" data-target="5" style="
+                      font-size: ${baseSize * 2.2}px; 
+                      font-weight: 900; 
+                      margin-bottom: 0.5rem;
+                      text-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
+                    ">0</div>
+                    <div style="font-size: ${
+                      baseSize * 0.95
+                    }px; color: ${secondaryColor}; font-weight: 500;">Years Experience</div>
+                    <div style="
+                      position: absolute;
+                      top: -10px;
+                      left: 50%;
+                      transform: translateX(-50%);
+                      width: 60px;
+                      height: 2px;
+                      background: linear-gradient(90deg, ${primaryColor}, #06b6d4);
+                      border-radius: 1px;
+                    "></div>
+                  </div>
+                  <div class="stat-item" style="text-align: center; position: relative;">
+                    <div class="gradient-text counter" data-target="50" style="
+                      font-size: ${baseSize * 2.2}px; 
+                      font-weight: 900; 
+                      margin-bottom: 0.5rem;
+                      text-shadow: 0 0 20px rgba(6, 182, 212, 0.5);
+                    ">0</div>
+                    <div style="font-size: ${
+                      baseSize * 0.95
+                    }px; color: ${secondaryColor}; font-weight: 500;">Projects Completed</div>
+                    <div style="
+                      position: absolute;
+                      top: -10px;
+                      left: 50%;
+                      transform: translateX(-50%);
+                      width: 60px;
+                      height: 2px;
+                      background: linear-gradient(90deg, #06b6d4, #10b981);
+                      border-radius: 1px;
+                    "></div>
+                  </div>
+                  <div class="stat-item" style="text-align: center; position: relative;">
+                    <div class="gradient-text counter" data-target="30" style="
+                      font-size: ${baseSize * 2.2}px; 
+                      font-weight: 900; 
+                      margin-bottom: 0.5rem;
+                      text-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
+                    ">0</div>
+                    <div style="font-size: ${
+                      baseSize * 0.95
+                    }px; color: ${secondaryColor}; font-weight: 500;">Happy Clients</div>
+                    <div style="
+                      position: absolute;
+                      top: -10px;
+                      left: 50%;
+                      transform: translateX(-50%);
+                      width: 60px;
+                      height: 2px;
+                      background: linear-gradient(90deg, #10b981, ${primaryColor});
+                      border-radius: 1px;
+                    "></div>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Right Side - Enhanced Professional Card -->
+              <div class="flex justify-center lg:justify-end" style="animation: slideInRight 1s ease-out 0.6s both;">
+                <div class="card-hover p-10 rounded-3xl max-w-md w-full glow-effect" style="
+                  background: linear-gradient(135deg, rgba(26, 26, 46, 0.95) 0%, rgba(22, 33, 62, 0.9) 100%); 
+                  border: 2px solid rgba(139, 92, 246, 0.4); 
+                  backdrop-filter: blur(30px);
+                  position: relative;
+                  overflow: hidden;
+                  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3), 0 0 50px rgba(139, 92, 246, 0.2);
+                ">
+                  
+                  <!-- Card Background Animation -->
+                  <div style="
+                    position: absolute;
+                    inset: 0;
+                    background: linear-gradient(45deg, transparent 30%, rgba(139, 92, 246, 0.05) 50%, transparent 70%);
+                    animation: cardShimmer 4s ease-in-out infinite;
+                  "></div>
+                  
+                  <!-- Enhanced Profile Avatar -->
+                  <div class="text-center mb-10" style="position: relative; z-index: 2;">
+                    <div class="inline-block p-2 rounded-full" style="
+                      background: linear-gradient(135deg, ${primaryColor} 0%, #06b6d4 50%, #10b981 100%);
+                      animation: avatarGlow 3s ease-in-out infinite;
+                      position: relative;
+                    ">
+                      <div class="w-36 h-36 rounded-full flex items-center justify-center" style="
+                        background: linear-gradient(135deg, rgba(26, 26, 46, 0.95) 0%, rgba(22, 33, 62, 0.9) 100%); 
+                        font-size: ${baseSize * 4.5}px;
+                        animation: avatarBounce 2s ease-in-out infinite;
+                      ">
+                        👨‍💻
+                      </div>
+                      <!-- Status Indicator -->
+                      <div style="
+                        position: absolute;
+                        bottom: 8px;
+                        right: 8px;
+                        width: 20px;
+                        height: 20px;
+                        background: #10b981;
+                        border-radius: 50%;
+                        border: 3px solid rgba(26, 26, 46, 0.9);
+                        animation: statusPulse 2s ease-in-out infinite;
+                      "></div>
+                    </div>
+                  </div>
+                  
+                  <!-- Enhanced Professional Info -->
+                  <div class="text-center space-y-8" style="position: relative; z-index: 2;">
+                    <div>
+                      <h3 style="
+                        font-size: ${baseSize * 1.75}px; 
+                        font-weight: 800; 
+                        color: ${textColor}; 
+                        margin-bottom: 0.75rem;
+                        text-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+                      ">
+                        ${config.name || defaultConfig.name}
+                      </h3>
+                      <p class="gradient-text" style="
+                        font-size: ${baseSize * 1.25}px; 
+                        font-weight: 700;
+                        animation: titleGlow 3s ease-in-out infinite;
+                      ">
+                        Senior Full Stack Developer
+                      </p>
+                    </div>
+                    
+                    <!-- Enhanced Contact Info -->
+                    <div class="space-y-5">
+                      <div class="flex items-center gap-4 p-4 rounded-xl contact-item" style="
+                        background: linear-gradient(135deg, rgba(139, 92, 246, 0.15) 0%, rgba(139, 92, 246, 0.05) 100%); 
+                        border: 1px solid rgba(139, 92, 246, 0.3);
+                        transition: all 0.3s ease;
+                        cursor: pointer;
+                      " onmouseover="
+                        this.style.background='linear-gradient(135deg, rgba(139, 92, 246, 0.25) 0%, rgba(139, 92, 246, 0.1) 100%)';
+                        this.style.transform='translateX(5px)';
+                        this.style.boxShadow='0 5px 15px rgba(139, 92, 246, 0.3)';
+                      " onmouseout="
+                        this.style.background='linear-gradient(135deg, rgba(139, 92, 246, 0.15) 0%, rgba(139, 92, 246, 0.05) 100%)';
+                        this.style.transform='translateX(0)';
+                        this.style.boxShadow='none';
+                      ">
+                        <div style="font-size: ${
+                          baseSize * 1.5
+                        }px; animation: iconBounce 2s ease-in-out infinite;">📧</div>
+                        <div>
+                          <div style="font-size: ${
+                            baseSize * 0.85
+                          }px; color: ${secondaryColor}; margin-bottom: 0.25rem; font-weight: 600;">Email</div>
+                          <div style="font-size: ${
+                            baseSize * 0.95
+                          }px; color: ${textColor}; font-weight: 600;">${
+          config.contact_email || defaultConfig.contact_email
+        }</div>
+                        </div>
+                      </div>
+                      
+                      <div class="flex items-center gap-4 p-4 rounded-xl contact-item" style="
+                        background: linear-gradient(135deg, rgba(6, 182, 212, 0.15) 0%, rgba(6, 182, 212, 0.05) 100%); 
+                        border: 1px solid rgba(6, 182, 212, 0.3);
+                        transition: all 0.3s ease;
+                        cursor: pointer;
+                      " onmouseover="
+                        this.style.background='linear-gradient(135deg, rgba(6, 182, 212, 0.25) 0%, rgba(6, 182, 212, 0.1) 100%)';
+                        this.style.transform='translateX(5px)';
+                        this.style.boxShadow='0 5px 15px rgba(6, 182, 212, 0.3)';
+                      " onmouseout="
+                        this.style.background='linear-gradient(135deg, rgba(6, 182, 212, 0.15) 0%, rgba(6, 182, 212, 0.05) 100%)';
+                        this.style.transform='translateX(0)';
+                        this.style.boxShadow='none';
+                      ">
+                        <div style="font-size: ${
+                          baseSize * 1.5
+                        }px; animation: iconBounce 2s ease-in-out infinite 0.5s;">🌍</div>
+                        <div>
+                          <div style="font-size: ${
+                            baseSize * 0.85
+                          }px; color: ${secondaryColor}; margin-bottom: 0.25rem; font-weight: 600;">Location</div>
+                          <div style="font-size: ${
+                            baseSize * 0.95
+                          }px; color: ${textColor}; font-weight: 600;">Available Worldwide</div>
+                        </div>
+                      </div>
+                      
+                      <div class="flex items-center gap-4 p-4 rounded-xl contact-item" style="
+                        background: linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(16, 185, 129, 0.05) 100%); 
+                        border: 1px solid rgba(16, 185, 129, 0.3);
+                        transition: all 0.3s ease;
+                        cursor: pointer;
+                      " onmouseover="
+                        this.style.background='linear-gradient(135deg, rgba(16, 185, 129, 0.25) 0%, rgba(16, 185, 129, 0.1) 100%)';
+                        this.style.transform='translateX(5px)';
+                        this.style.boxShadow='0 5px 15px rgba(16, 185, 129, 0.3)';
+                      " onmouseout="
+                        this.style.background='linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(16, 185, 129, 0.05) 100%)';
+                        this.style.transform='translateX(0)';
+                        this.style.boxShadow='none';
+                      ">
+                        <div style="font-size: ${
+                          baseSize * 1.5
+                        }px; animation: iconBounce 2s ease-in-out infinite 1s;">💼</div>
+                        <div>
+                          <div style="font-size: ${
+                            baseSize * 0.85
+                          }px; color: ${secondaryColor}; margin-bottom: 0.25rem; font-weight: 600;">Status</div>
+                          <div style="font-size: ${
+                            baseSize * 0.95
+                          }px; color: ${textColor}; font-weight: 600;">Available for Projects</div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <!-- Enhanced Skills Preview -->
+                    <div class="pt-6" style="border-top: 1px solid rgba(139, 92, 246, 0.3);">
+                      <div style="font-size: ${
+                        baseSize * 0.95
+                      }px; color: ${secondaryColor}; margin-bottom: 1.5rem; font-weight: 600;">Core Technologies</div>
+                      <div class="flex flex-wrap gap-3 justify-center">
+                        ${[
+                          "React",
+                          "Node.js",
+                          "TypeScript",
+                          "AWS",
+                          "Python",
+                          "MongoDB",
+                        ]
+                          .map(
+                            (tech, index) => `
+                          <span style="
+                            font-size: ${baseSize * 0.8}px; 
+                            color: ${primaryColor}; 
+                            background: linear-gradient(135deg, rgba(139, 92, 246, 0.15) 0%, rgba(139, 92, 246, 0.05) 100%); 
+                            padding: 8px 12px; 
+                            border-radius: 8px; 
+                            border: 1px solid rgba(139, 92, 246, 0.3);
+                            font-weight: 600;
+                            transition: all 0.3s ease;
+                            cursor: pointer;
+                            animation: skillFloat 3s ease-in-out infinite;
+                            animation-delay: ${index * 0.2}s;
+                          " onmouseover="
+                            this.style.background='linear-gradient(135deg, rgba(139, 92, 246, 0.25) 0%, rgba(139, 92, 246, 0.1) 100%)';
+                            this.style.transform='translateY(-3px) scale(1.05)';
+                            this.style.boxShadow='0 5px 15px rgba(139, 92, 246, 0.3)';
+                          " onmouseout="
+                            this.style.background='linear-gradient(135deg, rgba(139, 92, 246, 0.15) 0%, rgba(139, 92, 246, 0.05) 100%)';
+                            this.style.transform='translateY(0) scale(1)';
+                            this.style.boxShadow='none';
+                          ">
+                            ${tech}
+                          </span>
+                        `
+                          )
+                          .join("")}
+                      </div>
+                    </div>
+                    
+                    <!-- Enhanced Download Resume Button -->
+                    <div class="pt-6">
+                      <a href="#contact" class="professional-button inline-block px-8 py-4 font-medium w-full text-center" style="
+                        background: linear-gradient(135deg, rgba(139, 92, 246, 0.15) 0%, rgba(6, 182, 212, 0.1) 100%); 
+                        color: ${primaryColor}; 
+                        font-size: ${baseSize * 1}px; 
+                        border: 2px solid rgba(139, 92, 246, 0.4); 
+                        border-radius: 12px; 
+                        text-decoration: none; 
+                        backdrop-filter: blur(20px);
+                        font-weight: 700;
+                        position: relative;
+                        overflow: hidden;
+                      " onmouseover="
+                        this.style.background='linear-gradient(135deg, rgba(139, 92, 246, 0.25) 0%, rgba(6, 182, 212, 0.15) 100%)'; 
+                        this.style.borderColor='rgba(139, 92, 246, 0.7)';
+                        this.style.transform='translateY(-2px)';
+                        this.style.boxShadow='0 10px 30px rgba(139, 92, 246, 0.4)';
+                      " onmouseout="
+                        this.style.background='linear-gradient(135deg, rgba(139, 92, 246, 0.15) 0%, rgba(6, 182, 212, 0.1) 100%)'; 
+                        this.style.borderColor='rgba(139, 92, 246, 0.4)';
+                        this.style.transform='translateY(0)';
+                        this.style.boxShadow='none';
+                      ">
+                        📄 Download Resume
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+            </div>
+          </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-32 px-8 relative">
+          <div class="section-divider mb-16"></div>
+          <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+              <h2 class="gradient-text mb-6" style="font-size: ${
+                baseSize * 2.5
+              }px; font-weight: 700; line-height: 1.2;">
+                ${config.about_title || defaultConfig.about_title}
+              </h2>
+              <p style="font-size: ${
+                baseSize * 1.125
+              }px; line-height: 1.7; color: ${secondaryColor}; max-width: 700px; margin: 0 auto;">
+                ${config.about_text || defaultConfig.about_text}
+              </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+              <div class="text-center p-8 rounded-xl" style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(6, 182, 212, 0.05) 100%); border: 1px solid rgba(139, 92, 246, 0.2); backdrop-filter: blur(10px);">
+                <div class="gradient-text" style="font-size: ${
+                  baseSize * 2.5
+                }px; font-weight: 800; margin-bottom: 0.5rem;">5+</div>
+                <div style="font-size: ${
+                  baseSize * 1.125
+                }px; color: ${textColor}; font-weight: 600; margin-bottom: 0.5rem;">Years</div>
+                <div style="font-size: ${
+                  baseSize * 0.9
+                }px; color: ${secondaryColor};">Professional Experience</div>
+              </div>
+              <div class="text-center p-8 rounded-xl" style="background: linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(16, 185, 129, 0.05) 100%); border: 1px solid rgba(6, 182, 212, 0.2); backdrop-filter: blur(10px);">
+                <div class="gradient-text" style="font-size: ${
+                  baseSize * 2.5
+                }px; font-weight: 800; margin-bottom: 0.5rem;">50+</div>
+                <div style="font-size: ${
+                  baseSize * 1.125
+                }px; color: ${textColor}; font-weight: 600; margin-bottom: 0.5rem;">Projects</div>
+                <div style="font-size: ${
+                  baseSize * 0.9
+                }px; color: ${secondaryColor};">Successfully Delivered</div>
+              </div>
+              <div class="text-center p-8 rounded-xl" style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(139, 92, 246, 0.05) 100%); border: 1px solid rgba(16, 185, 129, 0.2); backdrop-filter: blur(10px);">
+                <div class="gradient-text" style="font-size: ${
+                  baseSize * 2.5
+                }px; font-weight: 800; margin-bottom: 0.5rem;">30+</div>
+                <div style="font-size: ${
+                  baseSize * 1.125
+                }px; color: ${textColor}; font-weight: 600; margin-bottom: 0.5rem;">Clients</div>
+                <div style="font-size: ${
+                  baseSize * 0.9
+                }px; color: ${secondaryColor};">Worldwide & Satisfied</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="py-32 px-8 relative" style="background: linear-gradient(135deg, ${surfaceColor} 0%, ${backgroundColor} 100%);">
+          <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20">
+              <h2 class="gradient-text mb-6" style="font-size: ${
+                baseSize * 2.5
+              }px; font-weight: 700;">
+                Services & Expertise
+              </h2>
+              <p style="font-size: ${
+                baseSize * 1.125
+              }px; color: ${secondaryColor}; max-width: 600px; margin: 0 auto;">
+                Comprehensive digital solutions tailored to your business needs and goals.
+              </p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              ${[
+                {
+                  title: "Web Development",
+                  desc: "Custom web applications built with modern frameworks and best practices",
+                  icon: "💻",
+                  skills: ["React", "Vue.js", "Node.js", "TypeScript"],
+                },
+                {
+                  title: "UI/UX Design",
+                  desc: "User-centered design solutions that enhance engagement and conversion",
+                  icon: "🎨",
+                  skills: ["Figma", "Adobe XD", "Prototyping", "User Research"],
+                },
+                {
+                  title: "Mobile Development",
+                  desc: "Cross-platform mobile apps that deliver native performance",
+                  icon: "📱",
+                  skills: ["React Native", "Flutter", "iOS", "Android"],
+                },
+                {
+                  title: "E-Commerce Solutions",
+                  desc: "Complete online stores with payment integration and inventory management",
+                  icon: "🛒",
+                  skills: ["Shopify", "WooCommerce", "Stripe", "PayPal"],
+                },
+                {
+                  title: "Performance Optimization",
+                  desc: "Speed and SEO optimization to improve user experience and rankings",
+                  icon: "⚡",
+                  skills: [
+                    "Core Web Vitals",
+                    "SEO",
+                    "Analytics",
+                    "A/B Testing",
+                  ],
+                },
+                {
+                  title: "Consulting & Strategy",
+                  desc: "Technical guidance and digital strategy for your business growth",
+                  icon: "💡",
+                  skills: [
+                    "Architecture",
+                    "Code Review",
+                    "Team Training",
+                    "Planning",
+                  ],
+                },
+              ]
+                .map(
+                  (service) => `
+                <div class="card-hover p-8 rounded-xl" style="background: linear-gradient(135deg, rgba(26, 26, 46, 0.8) 0%, rgba(22, 33, 62, 0.6) 100%); border: 1px solid rgba(139, 92, 246, 0.2); backdrop-filter: blur(20px);">
+                  <div class="mb-6">
+                    <div style="font-size: ${
+                      baseSize * 2.5
+                    }px; margin-bottom: 1rem;">${service.icon}</div>
+                    <h3 style="font-size: ${
+                      baseSize * 1.25
+                    }px; font-weight: 600; color: ${textColor}; margin-bottom: 0.75rem;">
+                      ${service.title}
+                    </h3>
+                    <p style="font-size: ${
+                      baseSize * 0.95
+                    }px; color: ${secondaryColor}; line-height: 1.6; margin-bottom: 1.5rem;">
+                      ${service.desc}
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                      ${service.skills
+                        .map(
+                          (skill) => `
+                        <span style="font-size: ${
+                          baseSize * 0.8
+                        }px; color: ${primaryColor}; background: rgba(139, 92, 246, 0.1); padding: 4px 8px; border-radius: 4px; border: 1px solid rgba(139, 92, 246, 0.2);">
+                          ${skill}
+                        </span>
+                      `
+                        )
+                        .join("")}
+                    </div>
+                  </div>
+                </div>
+              `
+                )
+                .join("")}
+            </div>
+          </div>
+        </section>
+
+        <!-- Portfolio Section -->
+        <section id="portfolio" class="py-32 px-8 relative overflow-hidden">
+          <div class="absolute inset-0 opacity-20">
+            <div style="position: absolute; top: 10%; right: 20%; width: 200px; height: 200px; background: radial-gradient(circle, rgba(139, 92, 246, 0.4) 0%, transparent 70%); border-radius: 50%; filter: blur(30px);"></div>
+            <div style="position: absolute; bottom: 30%; left: 15%; width: 250px; height: 250px; background: radial-gradient(circle, rgba(16, 185, 129, 0.3) 0%, transparent 70%); border-radius: 50%; filter: blur(40px);"></div>
+          </div>
+          <div class="max-w-7xl mx-auto relative z-10">
+            <div class="text-center mb-20">
+              <h2 class="gradient-text" style="font-size: ${
+                baseSize * 2.5
+              }px; font-weight: 700; margin-bottom: 1rem;">
+                ${config.projects_title || defaultConfig.projects_title}
+              </h2>
+              <p style="font-size: ${
+                baseSize * 1.125
+              }px; color: ${secondaryColor}; max-width: 600px; margin: 0 auto;">
+                A curated selection of recent projects showcasing innovation and technical excellence.
+              </p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              ${[
+                {
+                  title: "E-Commerce Platform",
+                  desc: "Full-stack e-commerce solution with modern checkout flow and inventory management",
+                  tech: "React • Node.js • Stripe",
+                  category: "Web Development",
+                  gradient:
+                    "linear-gradient(135deg, rgba(139, 92, 246, 0.15) 0%, rgba(6, 182, 212, 0.1) 100%)",
+                },
+                {
+                  title: "Analytics Dashboard",
+                  desc: "Real-time data visualization platform for business intelligence and reporting",
+                  tech: "Vue.js • D3.js • Python",
+                  category: "Data Visualization",
+                  gradient:
+                    "linear-gradient(135deg, rgba(6, 182, 212, 0.15) 0%, rgba(16, 185, 129, 0.1) 100%)",
+                },
+                {
+                  title: "Mobile Banking App",
+                  desc: "Secure mobile banking application with biometric authentication",
+                  tech: "React Native • Firebase",
+                  category: "Mobile Development",
+                  gradient:
+                    "linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(139, 92, 246, 0.1) 100%)",
+                },
+                {
+                  title: "SaaS Management Tool",
+                  desc: "Project management platform for distributed teams and workflows",
+                  tech: "Next.js • PostgreSQL",
+                  category: "SaaS Platform",
+                  gradient:
+                    "linear-gradient(135deg, rgba(139, 92, 246, 0.15) 0%, rgba(16, 185, 129, 0.1) 100%)",
+                },
+                {
+                  title: "Brand Identity System",
+                  desc: "Complete brand redesign including logo, guidelines, and digital assets",
+                  tech: "Figma • Adobe Creative Suite",
+                  category: "Brand Design",
+                  gradient:
+                    "linear-gradient(135deg, rgba(6, 182, 212, 0.15) 0%, rgba(139, 92, 246, 0.1) 100%)",
+                },
+                {
+                  title: "API Integration Hub",
+                  desc: "Microservices architecture for third-party API management",
+                  tech: "Node.js • Docker • AWS",
+                  category: "Backend Development",
+                  gradient:
+                    "linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(6, 182, 212, 0.1) 100%)",
+                },
+              ]
+                .map(
+                  (project) => `
+                <div class="card-hover p-8 cursor-pointer rounded-xl" style="background: ${
+                  project.gradient
+                }; backdrop-filter: blur(20px); border: 1px solid rgba(139, 92, 246, 0.2);">
+                  <div class="mb-6">
+                    <div class="gradient-text" style="font-size: ${
+                      baseSize * 0.75
+                    }px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.75rem;">
+                      ${project.category}
+                    </div>
+                    <h3 style="font-size: ${
+                      baseSize * 1.25
+                    }px; font-weight: 600; color: ${textColor}; margin-bottom: 0.75rem; line-height: 1.3;">
+                      ${project.title}
+                    </h3>
+                    <p style="font-size: ${
+                      baseSize * 0.9
+                    }px; color: ${secondaryColor}; line-height: 1.6; margin-bottom: 1.5rem;">
+                      ${project.desc}
+                    </p>
+                    <div class="p-3 rounded-lg" style="background: rgba(0, 0, 0, 0.2); border: 1px solid rgba(139, 92, 246, 0.2);">
+                      <div style="font-size: ${
+                        baseSize * 0.8
+                      }px; color: ${primaryColor}; font-weight: 500;">
+                        ${project.tech}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              `
+                )
+                .join("")}
+            </div>
+          </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="py-32 px-8 relative" style="background: linear-gradient(135deg, ${backgroundColor} 0%, ${surfaceColor} 100%);">
+          <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-20">
+              <h2 class="gradient-text mb-6" style="font-size: ${
+                baseSize * 2.5
+              }px; font-weight: 700;">
+                Professional Experience
+              </h2>
+              <p style="font-size: ${
+                baseSize * 1.125
+              }px; color: ${secondaryColor}; max-width: 600px; margin: 0 auto;">
+                A journey through key roles and achievements that shaped my expertise.
+              </p>
+            </div>
+            <div class="relative">
+              <!-- Timeline Line -->
+              <div style="position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: linear-gradient(180deg, rgba(139, 92, 246, 0.8) 0%, rgba(6, 182, 212, 0.6) 50%, rgba(16, 185, 129, 0.4) 100%); transform: translateX(-50%);"></div>
+              
+              <!-- Experience Items -->
+              <div class="space-y-16">
+                ${[
+                  {
+                    year: "2022 - Present",
+                    role: "Senior Full Stack Developer",
+                    company: "TechCorp Solutions",
+                    desc: "Leading development of enterprise web applications serving 100K+ users. Architected microservices infrastructure and mentored junior developers.",
+                    achievements: [
+                      "Reduced load times by 60%",
+                      "Led team of 5 developers",
+                      "Implemented CI/CD pipeline",
+                    ],
+                    side: "left",
+                  },
+                  {
+                    year: "2020 - 2022",
+                    role: "Frontend Developer",
+                    company: "Digital Innovations Inc",
+                    desc: "Specialized in React and Vue.js development for client projects. Collaborated with design teams to create pixel-perfect user interfaces.",
+                    achievements: [
+                      "Delivered 15+ client projects",
+                      "Improved user engagement by 40%",
+                      "Built reusable component library",
+                    ],
+                    side: "right",
+                  },
+                  {
+                    year: "2019 - 2020",
+                    role: "Web Developer",
+                    company: "StartupLab",
+                    desc: "Full-stack development for early-stage startups. Worked directly with founders to bring MVP products to market.",
+                    achievements: [
+                      "Launched 8 MVP products",
+                      "Rapid prototyping expertise",
+                      "Cross-functional collaboration",
+                    ],
+                    side: "left",
+                  },
+                  {
+                    year: "2018 - 2019",
+                    role: "Junior Developer",
+                    company: "WebCraft Agency",
+                    desc: "Started career building websites and learning modern development practices. Gained experience in multiple programming languages and frameworks.",
+                    achievements: [
+                      "Completed 25+ websites",
+                      "Learned 5 programming languages",
+                      "Client satisfaction: 98%",
+                    ],
+                    side: "right",
+                  },
+                ]
+                  .map(
+                    (exp, index) => `
+                  <div class="relative flex ${
+                    exp.side === "left" ? "justify-start" : "justify-end"
+                  }">
+                    <!-- Timeline Dot -->
+                    <div style="position: absolute; left: 50%; top: 8px; width: 16px; height: 16px; background: linear-gradient(135deg, ${primaryColor} 0%, #06b6d4 100%); border-radius: 50%; transform: translateX(-50%); border: 3px solid ${backgroundColor}; box-shadow: 0 0 20px rgba(139, 92, 246, 0.5);"></div>
+                    
+                    <!-- Content Card -->
+                    <div class="w-5/12 ${
+                      exp.side === "left" ? "pr-8" : "pl-8"
+                    }">
+                      <div class="card-hover p-8 rounded-xl" style="background: linear-gradient(135deg, rgba(26, 26, 46, 0.8) 0%, rgba(22, 33, 62, 0.6) 100%); border: 1px solid rgba(139, 92, 246, 0.2); backdrop-filter: blur(20px);">
+                        <div class="gradient-text" style="font-size: ${
+                          baseSize * 0.875
+                        }px; font-weight: 700; margin-bottom: 0.5rem;">
+                          ${exp.year}
+                        </div>
+                        <h3 style="font-size: ${
+                          baseSize * 1.25
+                        }px; font-weight: 600; color: ${textColor}; margin-bottom: 0.25rem;">
+                          ${exp.role}
+                        </h3>
+                        <div style="font-size: ${
+                          baseSize * 1
+                        }px; color: ${primaryColor}; font-weight: 500; margin-bottom: 1rem;">
+                          ${exp.company}
+                        </div>
+                        <p style="font-size: ${
+                          baseSize * 0.9
+                        }px; color: ${secondaryColor}; line-height: 1.6; margin-bottom: 1.5rem;">
+                          ${exp.desc}
+                        </p>
+                        <div class="space-y-2">
+                          ${exp.achievements
+                            .map(
+                              (achievement) => `
+                            <div class="flex items-center gap-2">
+                              <div style="width: 4px; height: 4px; background: ${primaryColor}; border-radius: 50%;"></div>
+                              <span style="font-size: ${
+                                baseSize * 0.85
+                              }px; color: ${textColor};">${achievement}</span>
+                            </div>
+                          `
+                            )
+                            .join("")}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                `
+                  )
+                  .join("")}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="py-32 px-8 relative overflow-hidden">
+          <div class="absolute inset-0 opacity-20">
+            <div style="position: absolute; top: 20%; left: 20%; width: 300px; height: 300px; background: radial-gradient(circle, rgba(139, 92, 246, 0.3) 0%, transparent 70%); border-radius: 50%; filter: blur(50px);"></div>
+            <div style="position: absolute; bottom: 20%; right: 20%; width: 400px; height: 400px; background: radial-gradient(circle, rgba(16, 185, 129, 0.2) 0%, transparent 70%); border-radius: 50%; filter: blur(60px);"></div>
+          </div>
+          <div class="max-w-7xl mx-auto relative z-10">
+            <div class="text-center mb-20">
+              <h2 class="gradient-text mb-6" style="font-size: ${
+                baseSize * 2.5
+              }px; font-weight: 700;">
+                Client Testimonials
+              </h2>
+              <p style="font-size: ${
+                baseSize * 1.125
+              }px; color: ${secondaryColor}; max-width: 600px; margin: 0 auto;">
+                What clients say about working with me and the results we've achieved together.
+              </p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              ${[
+                {
+                  name: "Sarah Chen",
+                  role: "CEO, TechStart",
+                  avatar: "👩‍💼",
+                  rating: 5,
+                  text: "Alex delivered an exceptional e-commerce platform that exceeded our expectations. The attention to detail and technical expertise is outstanding.",
+                  project: "E-Commerce Platform",
+                },
+                {
+                  name: "Michael Rodriguez",
+                  role: "Product Manager, InnovateCorp",
+                  avatar: "👨‍💻",
+                  rating: 5,
+                  text: "Working with Alex was a game-changer for our project. The dashboard he built transformed how we visualize our data and make decisions.",
+                  project: "Analytics Dashboard",
+                },
+                {
+                  name: "Emily Johnson",
+                  role: "Founder, DesignStudio",
+                  avatar: "👩‍🎨",
+                  rating: 5,
+                  text: "Alex perfectly translated our design vision into a functional, beautiful website. The collaboration was seamless and professional.",
+                  project: "Brand Website",
+                },
+                {
+                  name: "David Park",
+                  role: "CTO, FinanceApp",
+                  avatar: "👨‍💼",
+                  rating: 5,
+                  text: "The mobile banking app Alex developed is secure, user-friendly, and has received excellent feedback from our customers.",
+                  project: "Mobile Banking App",
+                },
+                {
+                  name: "Lisa Thompson",
+                  role: "Marketing Director, GrowthCo",
+                  avatar: "👩‍💼",
+                  rating: 5,
+                  text: "Alex optimized our website performance and the results speak for themselves - 60% faster load times and better SEO rankings.",
+                  project: "Performance Optimization",
+                },
+                {
+                  name: "James Wilson",
+                  role: "Startup Founder, NextGen",
+                  avatar: "👨‍🚀",
+                  rating: 5,
+                  text: "From concept to launch, Alex guided us through the entire development process. The SaaS platform he built is exactly what we envisioned.",
+                  project: "SaaS Platform",
+                },
+              ]
+                .map(
+                  (testimonial) => `
+                <div class="card-hover p-8 rounded-xl" style="background: linear-gradient(135deg, rgba(26, 26, 46, 0.8) 0%, rgba(22, 33, 62, 0.6) 100%); border: 1px solid rgba(139, 92, 246, 0.2); backdrop-filter: blur(20px);">
+                  <div class="flex items-center gap-4 mb-6">
+                    <div style="font-size: ${baseSize * 2.5}px;">${
+                    testimonial.avatar
+                  }</div>
+                    <div>
+                      <h4 style="font-size: ${
+                        baseSize * 1.125
+                      }px; font-weight: 600; color: ${textColor}; margin-bottom: 0.25rem;">
+                        ${testimonial.name}
+                      </h4>
+                      <p style="font-size: ${
+                        baseSize * 0.875
+                      }px; color: ${secondaryColor};">
+                        ${testimonial.role}
+                      </p>
+                    </div>
+                  </div>
+                  <div class="flex gap-1 mb-4">
+                    ${Array(testimonial.rating).fill("⭐").join("")}
+                  </div>
+                  <p style="font-size: ${
+                    baseSize * 0.95
+                  }px; color: ${secondaryColor}; line-height: 1.6; margin-bottom: 1.5rem; font-style: italic;">
+                    "${testimonial.text}"
+                  </p>
+                  <div class="p-3 rounded-lg" style="background: rgba(139, 92, 246, 0.1); border: 1px solid rgba(139, 92, 246, 0.2);">
+                    <div style="font-size: ${
+                      baseSize * 0.8
+                    }px; color: ${primaryColor}; font-weight: 500;">
+                      Project: ${testimonial.project}
+                    </div>
+                  </div>
+                </div>
+              `
+                )
+                .join("")}
+            </div>
+          </div>
+        </section>
+
+        <!-- Skills & Technologies Section -->
+        <section id="skills" class="py-32 px-8 relative" style="background: linear-gradient(135deg, ${surfaceColor} 0%, ${backgroundColor} 100%);">
+          <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20">
+              <h2 class="gradient-text mb-6" style="font-size: ${
+                baseSize * 2.5
+              }px; font-weight: 700;">
+                Skills & Technologies
+              </h2>
+              <p style="font-size: ${
+                baseSize * 1.125
+              }px; color: ${secondaryColor}; max-width: 600px; margin: 0 auto;">
+                A comprehensive toolkit of modern technologies and frameworks I work with.
+              </p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+              ${[
+                {
+                  category: "Frontend",
+                  icon: "🎨",
+                  skills: [
+                    "React",
+                    "Vue.js",
+                    "TypeScript",
+                    "Tailwind CSS",
+                    "Next.js",
+                    "Nuxt.js",
+                  ],
+                  color: "rgba(139, 92, 246, 0.15)",
+                },
+                {
+                  category: "Backend",
+                  icon: "⚙️",
+                  skills: [
+                    "Node.js",
+                    "Python",
+                    "PostgreSQL",
+                    "MongoDB",
+                    "Redis",
+                    "GraphQL",
+                  ],
+                  color: "rgba(6, 182, 212, 0.15)",
+                },
+                {
+                  category: "Mobile",
+                  icon: "📱",
+                  skills: [
+                    "React Native",
+                    "Flutter",
+                    " iOS",
+                    "Android",
+                    "Expo",
+                    "Firebase",
+                  ],
+                  color: "rgba(16, 185, 129, 0.15)",
+                },
+                {
+                  category: "DevOps",
+                  icon: "🚀",
+                  skills: [
+                    "Docker",
+                    "AWS",
+                    "CI/CD",
+                    "Kubernetes",
+                    "Nginx",
+                    "Git",
+                  ],
+                  color: "rgba(139, 92, 246, 0.1)",
+                },
+              ]
+                .map(
+                  (skillGroup) => `
+                <div class="card-hover p-8 rounded-xl text-center" style="background: linear-gradient(135deg, ${
+                  skillGroup.color
+                } 0%, rgba(26, 26, 46, 0.6) 100%); border: 1px solid rgba(139, 92, 246, 0.2); backdrop-filter: blur(20px);">
+                  <div style="font-size: ${
+                    baseSize * 3
+                  }px; margin-bottom: 1rem;">${skillGroup.icon}</div>
+                  <h3 class="gradient-text" style="font-size: ${
+                    baseSize * 1.25
+                  }px; font-weight: 600; margin-bottom: 1.5rem;">
+                    ${skillGroup.category}
+                  </h3>
+                  <div class="space-y-3">
+                    ${skillGroup.skills
+                      .map(
+                        (skill) => `
+                      <div class="p-2 rounded-lg" style="background: rgba(139, 92, 246, 0.1); border: 1px solid rgba(139, 92, 246, 0.2);">
+                        <span style="font-size: ${
+                          baseSize * 0.9
+                        }px; color: ${textColor}; font-weight: 500;">${skill}</span>
+                      </div>
+                    `
+                      )
+                      .join("")}
+                  </div>
+                </div>
+              `
+                )
+                .join("")}
+            </div>
+          </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-32 px-8 relative">
+          <div class="section-divider mb-16"></div>
+          <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16">
+              <h2 class="gradient-text mb-6" style="font-size: ${
+                baseSize * 2.25
+              }px; font-weight: 700;">
+                ${config.contact_title || defaultConfig.contact_title}
+              </h2>
+              <p style="font-size: ${
+                baseSize * 1.125
+              }px; color: ${secondaryColor}; max-width: 500px; margin: 0 auto;">
+                Ready to discuss your next project? Let's explore how we can work together.
+              </p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12">
+              <div class="p-8 rounded-xl" style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(6, 182, 212, 0.05) 100%); border: 1px solid rgba(139, 92, 246, 0.2); backdrop-filter: blur(20px);">
+                <h3 class="gradient-text" style="font-size: ${
+                  baseSize * 1.25
+                }px; font-weight: 600; margin-bottom: 1.5rem;">Let's Connect</h3>
+                <div class="space-y-6">
+                  <div class="p-4 rounded-lg" style="background: rgba(139, 92, 246, 0.1); border: 1px solid rgba(139, 92, 246, 0.2);">
+                    <div style="font-size: ${
+                      baseSize * 0.875
+                    }px; color: ${secondaryColor}; margin-bottom: 0.5rem;">Email</div>
+                    <a href="mailto:${
+                      config.contact_email || defaultConfig.contact_email
+                    }" style="font-size: ${
+          baseSize * 1.125
+        }px; color: ${primaryColor}; text-decoration: none; font-weight: 500;">
+                      ${config.contact_email || defaultConfig.contact_email}
+                    </a>
+                  </div>
+                  <div class="p-4 rounded-lg" style="background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.2);">
+                    <div style="font-size: ${
+                      baseSize * 0.875
+                    }px; color: ${secondaryColor}; margin-bottom: 0.5rem;">Response Time</div>
+                    <div style="font-size: ${baseSize}px; color: ${textColor};">Usually within 24 hours</div>
+                  </div>
+                  <div class="p-4 rounded-lg" style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.2);">
+                    <div style="font-size: ${
+                      baseSize * 0.875
+                    }px; color: ${secondaryColor}; margin-bottom: 0.5rem;">Availability</div>
+                    <div style="font-size: ${baseSize}px; color: ${textColor};">Open for new projects</div>
+                  </div>
+                </div>
+              </div>
+              <div class="p-8 rounded-xl glow-effect" style="background: linear-gradient(135deg, rgba(26, 26, 46, 0.8) 0%, rgba(22, 33, 62, 0.6) 100%); border: 1px solid rgba(139, 92, 246, 0.3); backdrop-filter: blur(20px);">
+                <h3 class="gradient-text" style="font-size: ${
+                  baseSize * 1.25
+                }px; font-weight: 600; margin-bottom: 1.5rem;">Services</h3>
+                <div class="space-y-3">
+                  <div class="flex items-center gap-3">
+                    <div style="width: 6px; height: 6px; background: linear-gradient(135deg, #8b5cf6, #06b6d4); border-radius: 50%;"></div>
+                    <div style="font-size: ${
+                      baseSize * 0.9
+                    }px; color: ${textColor};">Web Application Development</div>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <div style="width: 6px; height: 6px; background: linear-gradient(135deg, #06b6d4, #10b981); border-radius: 50%;"></div>
+                    <div style="font-size: ${
+                      baseSize * 0.9
+                    }px; color: ${textColor};">UI/UX Design & Prototyping</div>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <div style="width: 6px; height: 6px; background: linear-gradient(135deg, #10b981, #8b5cf6); border-radius: 50%;"></div>
+                    <div style="font-size: ${
+                      baseSize * 0.9
+                    }px; color: ${textColor};">Technical Consulting</div>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <div style="width: 6px; height: 6px; background: linear-gradient(135deg, #8b5cf6, #10b981); border-radius: 50%;"></div>
+                    <div style="font-size: ${
+                      baseSize * 0.9
+                    }px; color: ${textColor};">Performance Optimization</div>
+                  </div>
+                </div>
+                <div class="mt-8">
+                  <div class="gradient-border">
+                    <a href="mailto:${
+                      config.contact_email || defaultConfig.contact_email
+                    }" class="professional-button inline-block px-6 py-3 font-medium w-full text-center" style="background: linear-gradient(135deg, ${primaryColor} 0%, #06b6d4 100%); color: white; font-size: ${
+          baseSize * 0.9
+        }px; border: none; border-radius: 6px; text-decoration: none; display: block;" onmouseover="this.style.background='linear-gradient(135deg, ${primaryColor}dd 0%, #06b6d4dd 100%)'" onmouseout="this.style.background='linear-gradient(135deg, ${primaryColor} 0%, #06b6d4 100%)'">
+                      Start a Conversation
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="py-12 px-8" style="border-top: 1px solid rgba(139, 92, 246, 0.2); background: linear-gradient(135deg, ${backgroundColor} 0%, ${surfaceColor} 100%);">
+          <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+              <div class="gradient-text" style="font-size: ${
+                baseSize * 1.125
+              }px; font-weight: 700; margin-bottom: 1rem;">
+                ${config.name || defaultConfig.name}
+              </div>
+              <div class="flex gap-8">
+                <a href="#home" style="color: ${secondaryColor}; font-size: ${
+          baseSize * 0.875
+        }px; text-decoration: none; transition: all 0.3s;" onmouseover="this.style.color='${primaryColor}'; this.style.textShadow='0 0 10px ${primaryColor}44'" onmouseout="this.style.color='${secondaryColor}'; this.style.textShadow='none'">Home</a>
+                <a href="#about" style="color: ${secondaryColor}; font-size: ${
+          baseSize * 0.875
+        }px; text-decoration: none; transition: all 0.3s;" onmouseover="this.style.color='${primaryColor}'; this.style.textShadow='0 0 10px ${primaryColor}44'" onmouseout="this.style.color='${secondaryColor}'; this.style.textShadow='none'">About</a>
+                <a href="#services" style="color: ${secondaryColor}; font-size: ${
+          baseSize * 0.875
+        }px; text-decoration: none; transition: all 0.3s;" onmouseover="this.style.color='${primaryColor}'; this.style.textShadow='0 0 10px ${primaryColor}44'" onmouseout="this.style.color='${secondaryColor}'; this.style.textShadow='none'">Services</a>
+                <a href="#portfolio" style="color: ${secondaryColor}; font-size: ${
+          baseSize * 0.875
+        }px; text-decoration: none; transition: all 0.3s;" onmouseover="this.style.color='${primaryColor}'; this.style.textShadow='0 0 10px ${primaryColor}44'" onmouseout="this.style.color='${secondaryColor}'; this.style.textShadow='none'">Portfolio</a>
+                <a href="#experience" style="color: ${secondaryColor}; font-size: ${
+          baseSize * 0.875
+        }px; text-decoration: none; transition: all 0.3s;" onmouseover="this.style.color='${primaryColor}'; this.style.textShadow='0 0 10px ${primaryColor}44'" onmouseout="this.style.color='${secondaryColor}'; this.style.textShadow='none'">Experience</a>
+                <a href="#testimonials" style="color: ${secondaryColor}; font-size: ${
+          baseSize * 0.875
+        }px; text-decoration: none; transition: all 0.3s;" onmouseover="this.style.color='${primaryColor}'; this.style.textShadow='0 0 10px ${primaryColor}44'" onmouseout="this.style.color='${secondaryColor}'; this.style.textShadow='none'">Reviews</a>
+                <a href="#contact" style="color: ${secondaryColor}; font-size: ${
+          baseSize * 0.875
+        }px; text-decoration: none; transition: all 0.3s;" onmouseover="this.style.color='${primaryColor}'; this.style.textShadow='0 0 10px ${primaryColor}44'" onmouseout="this.style.color='${secondaryColor}'; this.style.textShadow='none'">Contact</a>
+              </div>
+            </div>
+            <div class="mt-8 pt-8" style="border-top: 1px solid rgba(139, 92, 246, 0.2);">
+              <p style="font-size: ${
+                baseSize * 0.875
+              }px; color: ${secondaryColor}; text-align: center;">
+                © 2024 ${
+                  config.name || defaultConfig.name
+                }. Crafted with attention to detail.
+              </p>
+            </div>
+          </div>
+        </footer>
+      `;
+      }
+
+      function mapToCapabilities(config) {
+        return {
+          recolorables: [
+            {
+              get: () =>
+                config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              },
+            },
+            {
+              get: () => config.surface_color || defaultConfig.surface_color,
+              set: (value) => {
+                config.surface_color = value;
+                window.elementSdk.setConfig({ surface_color: value });
+              },
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                config.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              },
+            },
+            {
+              get: () =>
+                config.primary_action_color ||
+                defaultConfig.primary_action_color,
+              set: (value) => {
+                config.primary_action_color = value;
+                window.elementSdk.setConfig({ primary_action_color: value });
+              },
+            },
+            {
+              get: () =>
+                config.secondary_action_color ||
+                defaultConfig.secondary_action_color,
+              set: (value) => {
+                config.secondary_action_color = value;
+                window.elementSdk.setConfig({ secondary_action_color: value });
+              },
+            },
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (value) => {
+              config.font_family = value;
+              window.elementSdk.setConfig({ font_family: value });
+            },
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (value) => {
+              config.font_size = value;
+              window.elementSdk.setConfig({ font_size: value });
+            },
+          },
+        };
+      }
+
+      function mapToEditPanelValues(config) {
+        return new Map([
+          ["name", config.name || defaultConfig.name],
+          ["tagline", config.tagline || defaultConfig.tagline],
+          ["about_title", config.about_title || defaultConfig.about_title],
+          ["about_text", config.about_text || defaultConfig.about_text],
+          [
+            "projects_title",
+            config.projects_title || defaultConfig.projects_title,
+          ],
+          [
+            "contact_title",
+            config.contact_title || defaultConfig.contact_title,
+          ],
+          [
+            "contact_email",
+            config.contact_email || defaultConfig.contact_email,
+          ],
+        ]);
+      }
+
+      function typeWriter(element, text, speed = 100, callback = null) {
+        if (!element) return; // Add safety check
+
+        let i = 0;
+        element.textContent = "";
+
+        /* Typing effect */
+        function type() {
+          if (i < text.length) {
+            element.textContent += text.charAt(i);
+            i++;
+            setTimeout(type, speed);
+          } else if (callback) {
+            callback();
+          }
+        }
+
+        type();
+      }
+
+      /* Infinite Typewriter Animation for Titles */
+      function initInfiniteTypewriter() {
+        const titles = [
+          "UI/UX Designer",
+          "Full Stack Developer",
+          "Graphic Designer",
+          "Frontend Engineer",
+          "Creative Thinker",
+          "Problem Solver",
+        ];
+
+        const element = document.getElementById("infinite-typewriter");
+        if (!element) return;
+
+        let titleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        let isPaused = false;
+
+        /* Typing effect */
+        function typeEffect() {
+          const currentTitle = titles[titleIndex];
+
+          if (!isDeleting && !isPaused) {
+            /* Typing effect - add one character at a time */
+            element.textContent = currentTitle.substring(0, charIndex + 1);
+            charIndex++;
+
+            if (charIndex === currentTitle.length) {
+              /* Finished typing current title, pause before deleting */
+              isPaused = true;
+              setTimeout(() => {
+                isPaused = false;
+                isDeleting = true;
+              }, 2000); /* Display complete title for 2 seconds */
+            }
+          } else if (isDeleting && !isPaused) {
+            /* Deleting effect - remove one character at a time */
+            element.textContent = currentTitle.substring(0, charIndex - 1);
+            charIndex--;
+
+            if (charIndex === 0) {
+              /* Finished deleting, move to next title */
+              isDeleting = false;
+              titleIndex = (titleIndex + 1) % titles.length;
+              setTimeout(
+                typeEffect,
+                300
+              ); /* Brief pause before typing next title */
+              return;
+            }
+          }
+
+          if (!isPaused) {
+            /* Typing speed: slower when typing, faster when deleting */
+            const speed = isDeleting ? 75 : 120;
+            setTimeout(typeEffect, speed);
+          }
+        }
+
+        /* Start the infinite typing animation immediately */
+        setTimeout(typeEffect, 1000);
+      }
+
+      /* Initialize Typewriter Animations */
+      function initTypewriterAnimations() {
+        const nameElement = document.getElementById("typed-name");
+        const nameCursor = document.getElementById("name-cursor");
+        const nameUnderline = document.getElementById("name-underline");
+
+        const nameText = config.name || defaultConfig.name;
+
+        /* Start typing name after 500ms */
+        setTimeout(() => {
+          typeWriter(nameElement, nameText, 120, () => {
+            if (nameCursor && nameUnderline) {
+              setTimeout(() => {
+                nameCursor.style.opacity = "0";
+                nameUnderline.style.opacity = "1";
+                nameUnderline.style.width = "200px";
+                nameUnderline.style.transition = "all 0.8s ease-out";
+              }, 500);
+            }
+          });
+        }, 800);
+      }
+
+      /* Counter Animation */
+      function animateCounters() {
+        const counters = document.querySelectorAll(".counter");
+        counters.forEach((counter) => {
+          const target = parseInt(counter.getAttribute("data-target"));
+          const increment = target / 100;
+          let current = 0;
+
+          /* Counter animation */
+          const timer = setInterval(() => {
+            current += increment;
+            if (current >= target) {
+              counter.textContent = target + "+";
+              clearInterval(timer);
+            } else {
+              counter.textContent = Math.floor(current);
+            }
+          }, 20);
+        });
+      }
+
+      /* Initialize animations */
+      setTimeout(initTypewriterAnimations, 500);
+      setTimeout(initInfiniteTypewriter, 500);
+      setTimeout(animateCounters, 4000);
+
+      /* Update typewriter animations when config changes */
+      function updateTypewriterContent() {
+        const nameElement = document.getElementById("typed-name");
+
+        if (nameElement) {
+          /* Clear existing content and restart animations */
+          nameElement.textContent = "";
+
+          /* Reset cursors and underline */
+          const nameCursor = document.getElementById("name-cursor");
+          const nameUnderline = document.getElementById("name-underline");
+
+          if (nameCursor) nameCursor.style.opacity = "1";
+          if (nameUnderline) {
+            nameUnderline.style.opacity = "0";
+            nameUnderline.style.width = "0";
+          }
+
+          /* Restart typewriter animations */
+          setTimeout(initTypewriterAnimations, 100);
+          setTimeout(initInfiniteTypewriter, 100);
+        }
+      }
+
+      window.addEventListener("DOMContentLoaded", () => {
+        onConfigChange(config);
+        setTimeout(initTypewriterAnimations, 500);
+        setTimeout(initInfiniteTypewriter, 500);
+        setTimeout(animateCounters, 4000);
+      });
+
+      // Add Mobile Menu Toggle Function
+      function toggleMenu() {
+        const mobileNav = document.querySelector(".mobile-nav");
+        const overlay = document.querySelector(".overlay");
+        const hamburger = document.querySelector(".hamburger");
+
+        mobileNav.classList.toggle("active");
+        overlay.classList.toggle("active");
+
+        if (mobileNav.classList.contains("active")) {
+          overlay.style.display = "block";
+          document.body.style.overflow = "hidden";
+        } else {
+          setTimeout(() => {
+            overlay.style.display = "none";
+          }, 300);
+          document.body.style.overflow = "";
+        }
+      }
+
+      // Close menu on resize
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 768) {
+          const mobileNav = document.querySelector(".mobile-nav");
+          const overlay = document.querySelector(".overlay");
+
+          mobileNav.classList.remove("active");
+          overlay.classList.remove("active");
+          overlay.style.display = "none";
+          document.body.style.overflow = "";
+        }
+      });
+
+      // Close mobile menu on link click
+      document.querySelectorAll(".mobile-link").forEach((link) => {
+        link.addEventListener("click", () => {
+          toggleMenu();
+          const target = document.querySelector(link.getAttribute("href"));
+          if (target) {
+            setTimeout(() => {
+              target.scrollIntoView({ behavior: "smooth" });
+            }, 300);
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

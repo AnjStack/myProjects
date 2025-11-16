@@ -1,0 +1,337 @@
+/* General body & layout styles */
+
+body{
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "segoe UI",'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg,#0a0a0a 0%, #1a1a2e 50%,#16213e 100%);
+  color: #ffffffff;
+  overflow-x: hidden;
+  min-height: 100%;
+}
+
+html{
+  height: 100%;
+}
+*{
+  box-sizing: border-box;
+}
+.container{
+  margin: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  position: relative;
+  z-index: 2;
+}
+
+/* background effects & animations */
+
+/* Animation gradient background */
+.gradient-bg{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background: linear-gradient(135deg,#0a0a0a 0%,#1a1a2e 50%,#16213e 100%);
+  animation: gradientShift 15s ease infinite;
+}
+@keyframes gradientShift{
+  0%,100%{
+    background:linear-gradient(135deg,#0a0a0a 0%,#1a1a2e 50%,#16213e 100%);
+    
+
+  }
+}
+
+/* Light reflection overlay */
+.light-reflection{
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle,
+    rgba(138,43,226,0.15)0%,
+    trasparent
+  );
+  animation: reflectionMove 20s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes  reflectionMove{
+  0%,100%{
+    transform: translate(0,0) rotate(0deg);
+  }
+  25%{
+    transform: translate(30%,20%)rotate(90deg);
+  }
+  50%{
+    transform: translate(-20%,30%) rotate(180deg);
+  }
+  75%{
+    transform: translate(20%,-20%) rotate(270deg);
+  }
+}
+
+/* shining mirror effect */
+.shine-overlay{
+  position: fixed;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg,trasparent 0%,
+  rgba(255,255,255,0.1)50%,trasparent);
+  animation: shine 8s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+@keyframes shine{
+  0%{
+    left: -100%;
+  }
+  50%,100%{
+    left: 200%;
+  }
+}
+
+/* navigation bar styles */
+.navbar{
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: rgba(10,10,10,0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  z-index: 1000;
+  padding: 15px 0;
+  transition: all 0.3s ease;
+}
+
+.navbar.scrolled{
+  background: rgba(10,10,10,0.98);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+
+}
+.nav-container{
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content:space-between;
+  align-items: center;
+  padding: 0 20px;
+}
+.nav-logo{
+  font-size: 1.8rem;
+  font-weight: bold;
+  background: linear-gradient(135deg,#667eea 0%, #764ba2 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-decoration: none;
+}
+.nav-links{
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 30px;
+}
+.nav-links a{
+  color: #ffff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  position: relative;
+  padding: 10px 0;
+}
+.nav-links a::after{
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  hanging-punctuation: 2px;
+  background: linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+  transition: width 0.3s ease;
+}
+.nav-links a:hover::after,
+.nav-links a.active::after{
+  width: 100%;
+}
+.nav-links a:hover,
+.nav-links a.active
+{
+color: #667eea;
+}
+
+.mobile-menu-btn{
+  display: none;
+  background: none;
+  border: none;
+  color: #ffff;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* Header & typing animation */
+.header{
+  text-align: center;
+  padding: 80px 20px;
+  position: relative;
+}
+.header h1{
+  font-size: 4rem;
+  margin: 0;
+  background: linear-gradient(135deg,#667eea 0%,#764ba2 50%,#f093fb 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientText 5s ease infinite;
+  text-shadow: 0 0 30px rgba(102,126,234,0.5);
+}
+
+@keyframes gradientText{
+  0%,100%{
+    background-position: 0% 50%;
+  }
+  50%{
+    background-position: 100% 50%;
+  }
+}
+.header p{
+  font-size: 1.5rem;
+  margin-top: 20px;
+  color: #0a0a0a;
+}
+.typing-container{
+  margin: 60px 0;
+  text-align: center;
+}
+.typing-text{
+  font-size: 2em;
+  font-weight: bold;
+  background: linear-gradient(135deg,#f093fb 0%,#f5576c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: inline-block;
+  min-height: 1.2rem;
+}
+.cursor{
+  display: inline-block;
+  width: 3px;
+  height: 2em;
+  background: #f5576c;
+  margin-left: 5px;
+  animation: blink 0.7s infinite;
+  vertical-align: middle;
+}
+@keyframes blink{
+  0%,50%{
+    opacity: 1;
+  }
+  51%,100%{
+    opacity: 0;
+  }
+}
+
+/* general card styles */
+.card{
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 40px;
+  margin: 40px 0;
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  transition: transform 0.3s ease,box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.card::before{
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle,rgba(102,126,234,0.1)0%,trasparent 70%);
+  animation: cardGlow 10s ease-in-out infinite;
+}
+@keyframes  cardGlow {
+  0%,100%{
+    transform: translate(0,0);
+  }
+  50%{
+    transform: translate(20%,20%);
+  }
+}
+.card:hover{
+  transform: translateY(-10px);
+  box-shadow: 0 12px 48px rgba(102,126,234,0.4);
+}
+.card h2{
+  font-size: 2.5rem;
+  margin-top: 0;
+  background: linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+  z-index: 1;
+}
+.card p{
+  font-size: 1.2rem;
+  line-height: 1.8;
+  color: #c0c0c0;
+  position: relative;
+  z-index: 1;
+}
+
+/* Section-specific styles */
+.skills-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+  gap: 30px;
+  margin-top: 40px;
+}
+.skill-item{
+  background: linear-gradient(135deg,rgba(102,126,234,0.2)0%,rgba(118,75,162,0.2)100%);
+  padding: 30px;
+  border-radius: 15px;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.1);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.skill-item::after{
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg,transparent 30%,rgba(255,255,255,0.1)50%,trasparent 70%);
+  animation: skillShine 3s ease-in-out infinite;
+}
+@keyframes skillShine{
+  0%{
+    transform: rotate(0deg);
+  }
+  100%{
+    transform: rotate(360deg);
+  }
+}
+
+.skill-item:hover{
+  transform: scale(1.05);
+}

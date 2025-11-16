@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SoundWave — Premium Headphones</title>
+  <meta name="description" content="SoundWave — premium wireless headphones. Best sellers, deep bass, long battery, noise-cancelling." />
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="promo">Free shipping over $100 • 30-day returns</div>
+      <div class="top-actions">
+        <a href="#" class="small-link">Store Locator</a>
+        <a href="#" class="small-link">Help</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header / Sticky Nav -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <!-- Brand -->
+      <a href="#home" class="brand">
+        <img src="https://cdn-icons-png.flaticon.com/512/4712/4712035.png" alt="logo" class="brand-logo">
+        <span class="brand-text">SoundWave</span>
+      </a>
+
+      <!-- Search (for JS) -->
+      <div class="search-wrap">
+        <input id="search" type="search" placeholder="Search headphones, models, features..." />
+        <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+      </div>
+
+      <!-- Nav Links -->
+      <nav class="main-nav" aria-label="Main Navigation">
+        <ul>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </nav>
+
+      <!-- Icons: wishlist/user/cart -->
+      <div class="header-icons">
+        <button class="icon-btn" title="Wishlist"><i class="fa-regular fa-heart"></i></button>
+        <button class="icon-btn" title="Account"><i class="fa-regular fa-user"></i></button>
+        <!-- Cart dropdown shell -->
+        <div class="cart-shell">
+          <button class="icon-btn cart-btn" id="cartToggle" aria-haspopup="true" aria-expanded="false">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span id="cartCount" class="cart-count">0</span>
+          </button>
+          <div class="cart-dropdown" id="cartDropdown" aria-hidden="true">
+            <div class="cart-items">No items in cart.</div>
+            <div class="cart-actions">
+              <a href="#" class="btn-outline">View Cart</a>
+              <a href="#" class="btn-primary">Checkout</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero / Showcase -->
+  <section id="home" class="hero-section">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <h1>Hear the Detail. Feel the Bass.</h1>
+        <p class="lead">Premium wireless headphones with active noise cancellation, 40-hour battery, and studio-grade audio tuning.</p>
+        <div class="hero-ctas">
+          <a href="#products" class="btn btn-primary">Shop Best Sellers</a>
+          <a href="#features" class="btn btn-outline">Why SoundWave?</a>
+        </div>
+
+        <!-- quick stats -->
+        <div class="hero-stats">
+          <div class="stat">
+            <strong>40h</strong><span>Battery</span>
+          </div>
+          <div class="stat">
+            <strong>ANC</strong><span>Noise Cancel.</span>
+          </div>
+          <div class="stat">
+            <strong>2yr</strong><span>Warranty</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-media">
+        <!-- layered visual for premium look -->
+        <div class="media-card">
+          <img src=".\images\R.png" alt="Premium Headphones" style="width: 400px; height: 400px;">
+          <div class="price-badge">From <span>$179</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Filters + Grid -->
+  <section id="products" class="section products-section">
+    <div class="container">
+      <div class="products-head">
+        <h2>Top Headphones</h2>
+        <div class="filters">
+          <select id="sortSelect" aria-label="Sort products">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: Low → High</option>
+            <option value="price-desc">Price: High → Low</option>
+            <option value="rating">Top Rated</option>
+          </select>
+          <div class="category-chips">
+            <button class="chip active" data-filter="all">All</button>
+            <button class="chip" data-filter="wireless">Wireless</button>
+            <button class="chip" data-filter="anc">ANC</button>
+            <button class="chip" data-filter="budget">Budget</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- product grid -->
+      <div class="product-grid" id="productGrid">
+        <!-- Product Card (repeatable) -->
+        <article class="product-card" data-id="p1" data-price="199" data-rating="4.6" data-tags="wireless anc premium">
+          <div class="pc-media">
+            <span class="badge badge-top">Top</span>
+            <img src="./images/1.jpg" alt="Beats Studio Pro">
+            <button class="quickview-btn" data-qv="p1" aria-label="Quick view"><i class="fa-solid fa-eye"></i></button>
+          </div>
+          <div class="pc-body">
+            <h3 class="pc-title">Beats Studio Pro</h3>
+            <div class="pc-meta">
+              <div class="price">$199</div>
+              <div class="rating"><i class="fa-solid fa-star"></i> 4.6</div>
+            </div>
+            <p class="pc-desc">Active noise cancellation, adaptive EQ, comfy fit.</p>
+            <div class="pc-actions">
+              <button class="btn-outline">View</button>
+              <button class="btn btn-add add-cart" data-id="p1">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-id="p2" data-price="299" data-rating="4.8" data-tags="wireless premium">
+          <div class="pc-media">
+            <img src="./images/5.webp" alt="Sony WH-1000XM5" >
+            <button class="quickview-btn" data-qv="p2" aria-label="Quick view"><i class="fa-solid fa-eye"></i></button>
+          </div>
+          <div class="pc-body">
+            <h3 class="pc-title">Sony WH-1000XM5</h3>
+            <div class="pc-meta">
+              <div class="price">$299</div>
+              <div class="rating"><i class="fa-solid fa-star"></i> 4.8</div>
+            </div>
+            <p class="pc-desc">Industry-leading noise cancellation and superior clarity.</p>
+            <div class="pc-actions">
+              <button class="btn-outline">View</button>
+              <button class="btn btn-add add-cart" data-id="p2">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-id="p3" data-price="179" data-rating="4.4" data-tags="wireless budget">
+          <div class="pc-media">
+            <span class="badge badge-sale">Sale</span>
+            <img src="./images/3.webp" alt="JBL Live 660NC">
+            <button class="quickview-btn" data-qv="p3" aria-label="Quick view"><i class="fa-solid fa-eye"></i></button>
+          </div>
+          <div class="pc-body">
+            <h3 class="pc-title">JBL Live 660NC</h3>
+            <div class="pc-meta">
+              <div class="price">$179</div>
+              <div class="rating"><i class="fa-solid fa-star"></i> 4.4</div>
+            </div>
+            <p class="pc-desc">Great sound for the price, comfortable for long sessions.</p>
+            <div class="pc-actions">
+              <button class="btn-outline">View</button>
+              <button class="btn btn-add add-cart" data-id="p3">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-id="p4" data-price="249" data-rating="4.7" data-tags="wireless anc">
+          <div class="pc-media">
+            <img src="./images/2.webp" alt="Bose QuietComfort 45">
+            <button class="quickview-btn" data-qv="p4" aria-label="Quick view"><i class="fa-solid fa-eye"></i></button>
+          </div>
+          <div class="pc-body">
+            <h3 class="pc-title">Bose QuietComfort 45</h3>
+            <div class="pc-meta">
+              <div class="price">$249</div>
+              <div class="rating"><i class="fa-solid fa-star"></i> 4.7</div>
+            </div>
+            <p class="pc-desc">Balanced sound, lightweight, amazing comfort.</p>
+            <div class="pc-actions">
+              <button class="btn-outline">View</button>
+              <button class="btn btn-add add-cart" data-id="p4">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick View Modal (hidden by default) -->
+  <div id="quickView" class="modal" aria-hidden="true">
+    <div class="modal-panel">
+      <button class="modal-close" aria-label="Close quick view">&times;</button>
+      <div class="modal-grid">
+        <div class="modal-media">
+          <img src="" alt="" id="qv-img">
+        </div>
+        <div class="modal-info">
+          <h3 id="qv-title"></h3>
+          <div class="qv-meta">
+            <div class="qv-price" id="qv-price"></div>
+            <div class="qv-rating" id="qv-rating"></div>
+          </div>
+          <p id="qv-desc"></p>
+          <div class="qv-actions">
+            <button class="btn btn-add" id="qv-add">Add to Cart</button>
+            <a href="#" class="btn-outline">View Details</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <section id="features" class="section features-section">
+    <div class="container">
+      <h2>Premium Audio Features</h2>
+      <div class="feature-grid">
+        <div class="feature">
+          <i class="fa-solid fa-battery-full fa-2x"></i>
+          <h4>Long Battery</h4>
+          <p>Up to 40 hours on a single charge with fast charge support.</p>
+        </div>
+        <div class="feature">
+          <i class="fa-solid fa-microphone-lines fa-2x"></i>
+          <h4>Clear Calls</h4>
+          <p>Beamforming mics for crystal clear voice during calls.</p>
+        </div>
+        <div class="feature">
+          <i class="fa-solid fa-music fa-2x"></i>
+          <h4>Studio Sound</h4>
+          <p>Custom tuned drivers for rich lows and crisp highs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews / Testimonials -->
+  <section id="reviews" class="section reviews-section">
+    <div class="container">
+      <h2>What Listeners Say</h2>
+      <div class="reviews-grid">
+        <blockquote class="review">
+          <p>"Absolutely love the bass and noise canceling — game changer for flights."</p>
+          <cite>— A. Sharma</cite>
+        </blockquote>
+        <blockquote class="review">
+          <p>"Comfortable, long battery, and clear calls. Highly recommend."</p>
+          <cite>— R. Kapoor</cite>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="section about-section">
+    <div class="container about-inner">
+      <div class="about-media">
+        <img src="https://images.unsplash.com/photo-1606220838315-056192d5d8f5?w=1200" alt="Headphones display">
+      </div>
+      <div class="about-text">
+        <h2>About SoundWave</h2>
+        <p>SoundWave crafts audio gear for people who love music — combining elegant design with pro-grade sound engineering.</p>
+        <a href="#" class="btn-outline">Learn Our Story</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section contact-section">
+    <div class="container">
+      <h2>Contact & Support</h2>
+      <p>Email: support@soundwave.com • Phone: +1 555 123 4567</p>
+      <div class="socials">
+        <a href="#" aria-label="Website"><i class="fa-solid fa-globe"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="https://cdn-icons-png.flaticon.com/512/4712/4712035.png" alt="logo" width="36">
+        <span>SoundWave</span>
+      </div>
+      <div class="footer-links">
+        <a href="#">Terms</a>
+        <a href="#">Privacy</a>
+        <a href="#">Shipping</a>
+      </div>
+      <div class="copyright">© <span id="year"></span> SoundWave. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script src="index.js"></script>
+</body>
+</html>

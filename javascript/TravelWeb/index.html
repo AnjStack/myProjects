@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travel Website</title>
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+
+  <!-- ===== Navbar Section Start ===== -->
+  <nav>
+    <!-- Logo -->
+    <div class="logo">Travel<span>Now</span></div>
+
+    <!-- ✅ Hamburger Toggle Button -->
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <!-- Navigation Links -->
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="destination.html">Destinations</a></li>
+      <li><a href="package.html">Packages</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+    <!-- Call to Action Button -->
+    <button class="btn">Book Now</button>
+  </nav>
+  <!-- ===== Navbar Section End ===== -->
+
+
+  <!-- ===== Hero Section Start ===== -->
+  <section class="hero">
+
+    <!-- Background Carousel -->
+    <div class="carousel">
+      <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e" class="slide active" alt="Beach view">
+      <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=60" class="slide" alt="Mountain view">
+      <img src="https://images.unsplash.com/photo-1493558103817-58b2924bce98?auto=format&fit=crop&w=1200&q=60" class="slide" alt="City night">
+    </div>
+
+    <!-- Hero Content -->
+    <div class="hero-content">
+      <h1>Explore The World With <span>TravelNow</span></h1>
+      <p>Find your perfect trip — discover, plan, and travel!</p>
+
+      <!-- Search Box -->
+      <div class="search-box">
+        <input type="text" placeholder="📍 Location">
+        <input type="date" placeholder="From">
+        <input type="date" placeholder="To">
+        <input type="number" min="1" placeholder="👨‍👩‍👧‍👦 Members">
+        <button>Search</button>
+      </div>
+    </div>
+  </section>
+  <!-- ===== Hero Section End ===== -->
+
+  <!-- ===== Popular Destinations Section ===== -->
+<section class="destinations">
+  <h2 class="section-title">🌍 Popular Destinations</h2>
+  <p class="section-subtitle">Find your next adventure in one of our top destinations.</p>
+
+  <div class="destinations-container">
+    <!-- Card 1 -->
+    <div class="destination-card">
+      <img src="https://images.unsplash.com/photo-1505761671935-60b3a7427bad?auto=format&fit=crop&w=800&q=60" alt="Paris">
+      <div class="card-content">
+        <h3>Paris, France</h3>
+        <p>The city of lights and love — enjoy the Eiffel Tower and fine cuisine.</p>
+        <a href="destination.html"><button>Explore</button></a>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="destination-card">
+      <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=60" alt="Bali">
+      <div class="card-content">
+        <h3>Bali, Indonesia</h3>
+        <p>Relax on beautiful beaches and discover Bali’s vibrant culture.</p>
+        <a href="destination.html"><button>Explore</button></a>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="destination-card">
+      <img src="https://images.unsplash.com/photo-1483683804023-6ccdb62f86ef?auto=format&fit=crop&w=800&q=60" alt="Tokyo">
+      <div class="card-content">
+        <h3>Tokyo, Japan</h3>
+        <p>Experience futuristic vibes, ancient temples, and world-class food.</p>
+       <a href="destination.html"><button>Explore</button></a>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- end famous destination section -->
+ <!-- ===== Why Choose Us Section ===== -->
+<section class="why-choose-us">
+  <h2 class="section-title">✨ Why Choose Us</h2>
+  <p class="section-subtitle">Your travel partner that makes every journey unforgettable.</p>
+
+  <div class="choose-container">
+
+    <!-- Feature 1 -->
+    <div class="choose-box">
+      <div class="choose-image">
+        <img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&w=800&q=60" alt="Best Deals">
+      </div>
+      <div class="choose-content">
+        <h3>Best Travel Deals</h3>
+        <p>We provide unbeatable prices and exclusive offers that make your dream trips affordable and stress-free. Save more, travel more!</p>
+      </div>
+    </div>
+
+    <!-- Feature 2 -->
+    <div class="choose-box reverse">
+      <div class="choose-content">
+        <h3>Personalized Experiences</h3>
+        <p>Every traveler is unique — and so are our plans! We curate travel experiences that match your mood, interest, and budget.</p>
+      </div>
+      <div class="choose-image">
+        <img src="https://images.unsplash.com/photo-1533236897111-3e94666b2edf?auto=format&fit=crop&w=800&q=60" alt="Personalized Trips">
+      </div>
+    </div>
+
+    <!-- Feature 3 -->
+    <div class="choose-box">
+      <div class="choose-image">
+        <img src="https://images.unsplash.com/photo-1519817914152-22d216bb9170?auto=format&fit=crop&w=800&q=60" alt="24/7 Support">
+      </div>
+      <div class="choose-content">
+        <h3>24/7 Support</h3>
+        <p>Our team is always ready to assist you, ensuring a smooth and comfortable experience from booking till you return home.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== Customer Reviews Section ===== -->
+<section class="reviews">
+  <h2 class="section-title">💬 What Our Travelers Say</h2>
+  <p class="section-subtitle">Real experiences. Real happiness.</p>
+
+  <div class="review-container">
+
+    <!-- Review 1 -->
+    <div class="review-card">
+      <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Traveler 1">
+      <h3>Sarah Johnson</h3>
+      <p>"TravelNow made our honeymoon unforgettable! Everything was so well organized — from flights to hotels. Highly recommend!"</p>
+      <div class="stars">⭐⭐⭐⭐⭐</div>
+    </div>
+
+    <!-- Review 2 -->
+    <div class="review-card">
+      <img src="https://randomuser.me/api/portraits/men/43.jpg" alt="Traveler 2">
+      <h3>Michael Lee</h3>
+      <p>"Affordable and comfortable. The 24/7 support team helped me even when I missed my flight — truly the best service ever!"</p>
+      <div class="stars">⭐⭐⭐⭐⭐</div>
+    </div>
+
+    <!-- Review 3 -->
+    <div class="review-card">
+      <img src="https://randomuser.me/api/portraits/women/29.jpg" alt="Traveler 3">
+      <h3>Emily Carter</h3>
+      <p>"I’ve traveled with many agencies, but TravelNow stands out for its personalization and smooth experience!"</p>
+      <div class="stars">⭐⭐⭐⭐⭐</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== Special Travel Packages Section ===== -->
+<section class="packages">
+  <h2 class="section-title">🌍 Special Travel Packages</h2>
+  <p class="section-subtitle">Discover exclusive deals crafted just for you.</p>
+
+  <div class="package-container">
+
+    <!-- Package 1 -->
+    <div class="package-card">
+      <div class="package-img">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=60" alt="Maldives">
+        <span class="price-tag">$899</span>
+      </div>
+      <div class="package-content">
+        <h3>Maldives Paradise</h3>
+        <p>Enjoy white sand beaches, blue lagoons, and luxurious resorts for a relaxing island escape.</p>
+        <button>Book Now</button>
+      </div>
+    </div>
+
+    <!-- Package 2 -->
+    <div class="package-card">
+      <div class="package-img">
+        <img src="https://images.unsplash.com/photo-1505761671935-60b3a7427bad?auto=format&fit=crop&w=800&q=60" alt="Switzerland">
+        <span class="price-tag">$1199</span>
+      </div>
+      <div class="package-content">
+        <h3>Swiss Adventure</h3>
+        <p>Experience the stunning Alps, scenic trains, and cozy chalets in the heart of Switzerland.</p>
+        <button>Book Now</button>
+      </div>
+    </div>
+
+    <!-- Package 3 -->
+    <div class="package-card">
+      <div class="package-img">
+        <img src="https://images.unsplash.com/photo-1505761671935-60b3a7427bad?auto=format&fit=crop&w=800&q=60" alt="Bali">
+        <span class="price-tag">$749</span>
+      </div>
+      <div class="package-content">
+        <h3>Bali Retreat</h3>
+        <p>Relax on golden beaches, explore temples, and enjoy tropical beauty like never before.</p>
+        <button>Book Now</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== Travel Gallery Section ===== -->
+<section class="travel-gallery">
+  <h2 class="section-title">📸 Travel Gallery</h2>
+  <p class="section-subtitle">Capture unforgettable memories from around the world</p>
+
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=60" alt="Maldives">
+      <div class="overlay">
+        <h3>Maldives</h3>
+        <p>Heaven on Earth</p>
+      </div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?auto=format&fit=crop&w=1000&q=60" alt="Paris">
+      <div class="overlay">
+        <h3>Paris</h3>
+        <p>City of Lights</p>
+      </div>
+    </div>
+
+    <div class="gallery-item tall">
+      <img src="https://images.unsplash.com/photo-1505761671935-60b3a7427bad?auto=format&fit=crop&w=1000&q=60" alt="Switzerland">
+      <div class="overlay">
+        <h3>Switzerland</h3>
+        <p>Snowy Peaks</p>
+      </div>
+    </div>
+
+    <div class="gallery-item wide">
+      <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=60" alt="Thailand">
+      <div class="overlay">
+        <h3>Thailand</h3>
+        <p>Tropical Paradise</p>
+      </div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1000&q=60" alt="New York">
+      <div class="overlay">
+        <h3>New York</h3>
+        <p>Urban Dreams</p>
+      </div>
+    </div>
+
+    <div class="gallery-item tall">
+      <img src="https://images.unsplash.com/photo-1528909514045-2fa4ac7a08ba?auto=format&fit=crop&w=1000&q=60" alt="Dubai">
+      <div class="overlay">
+        <h3>Dubai</h3>
+        <p>Luxury Destination</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================
+     ✈️ TRAVEL PACKAGES SECTION
+========================================= -->
+<section class="travel-packages">
+  <h2 class="section-title">Popular Packages</h2>
+  <p class="section-subtitle">Choose your next adventure with exclusive offers!</p>
+
+  <div class="packages-container">
+    <div class="package-card">
+      <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e" alt="Beach Escape">
+      <div class="package-content">
+        <h3>Beach Escape</h3>
+        <p>Enjoy 5 nights at an oceanfront resort with snorkeling & sunsets.</p>
+        <div class="details">
+          <span>🌴 5 Days</span>
+          <span>⭐ 4.9</span>
+          <span>💰 $799</span>
+        </div>
+        <button class="btn">Book Now</button>
+      </div>
+    </div>
+
+    <div class="package-card">
+      <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb" alt="Mountain Retreat">
+      <div class="package-content">
+        <h3>Mountain Retreat</h3>
+        <p>Experience nature, bonfires & starry nights in the Himalayas.</p>
+        <div class="details">
+          <span>⛰️ 6 Days</span>
+          <span>⭐ 4.8</span>
+          <span>💰 $699</span>
+        </div>
+        <button class="btn">Book Now</button>
+      </div>
+    </div>
+
+    <div class="package-card">
+      <img src="https://images.unsplash.com/photo-1493558103817-58b2924bce98" alt="City Lights">
+      <div class="package-content">
+        <h3>City Lights</h3>
+        <p>Explore famous cities, food tours & cultural landmarks.</p>
+        <div class="details">
+          <span>🏙️ 4 Days</span>
+          <span>⭐ 4.7</span>
+          <span>💰 $599</span>
+        </div>
+        <button class="btn">Book Now</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================
+     💬 TESTIMONIALS SECTION
+========================================= -->
+<section class="testimonials">
+  <h2 class="section-title">What Our Travelers Say</h2>
+  <p class="section-subtitle">Real experiences from our happy customers!</p>
+
+  <div class="testimonial-container">
+    <div class="testimonial-card active">
+      <p>“TravelNow made our honeymoon trip absolutely magical! From hotels to local guides — everything was perfect.”</p>
+      <div class="user">
+        <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="User">
+        <div>
+          <h4>Sophia Patel</h4>
+          <span>New York, USA</span>
+        </div>
+      </div>
+      <div class="stars">⭐⭐⭐⭐⭐</div>
+    </div>
+
+    <div class="testimonial-card">
+      <p>“Amazing service and affordable packages! I booked a Europe tour for my family, and we loved every moment.”</p>
+      <div class="user">
+        <img src="https://randomuser.me/api/portraits/men/33.jpg" alt="User">
+        <div>
+          <h4>Rahul Mehta</h4>
+          <span>Mumbai, India</span>
+        </div>
+      </div>
+      <div class="stars">⭐⭐⭐⭐⭐</div>
+    </div>
+
+    <div class="testimonial-card">
+      <p>“Easy booking process and great customer support. Highly recommend TravelNow to everyone!”</p>
+      <div class="user">
+        <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="User">
+        <div>
+          <h4>Emma Johnson</h4>
+          <span>London, UK</span>
+        </div>
+      </div>
+      <div class="stars">⭐⭐⭐⭐⭐</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =========================================
+     🌴 SPECIAL OFFERS / TOP DESTINATIONS SECTION
+========================================= -->
+<section class="offers">
+  <div class="offers-bg"></div>
+
+  <div class="offers-content">
+    <h2 class="section-title">Special Offers & Top Destinations</h2>
+    <p class="section-subtitle">Grab exclusive deals and explore dream locations with TravelNow!</p>
+
+    <div class="offers-grid">
+      <div class="offer-card">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e" alt="Maldives">
+        <div class="offer-info">
+          <h3>Maldives Paradise</h3>
+          <p>Starting at <span>$799</span> / per person</p>
+          <button>Book Now</button>
+        </div>
+      </div>
+
+      <div class="offer-card">
+        <img src="https://images.unsplash.com/photo-1526772662000-3f88f10405ff" alt="Paris">
+        <div class="offer-info">
+          <h3>Romantic Paris</h3>
+          <p>Starting at <span>$999</span> / per person</p>
+          <button>Book Now</button>
+        </div>
+      </div>
+
+      <div class="offer-card">
+        <img src="https://images.unsplash.com/photo-1505761671935-60b3a7427bad" alt="Bali">
+        <div class="offer-info">
+          <h3>Beautiful Bali</h3>
+          <p>Starting at <span>$699</span> / per person</p>
+          <button>Book Now</button>
+        </div>
+      </div>
+
+      <div class="offer-card">
+        <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c" alt="Dubai">
+        <div class="offer-info">
+          <h3>Luxury Dubai</h3>
+          <p>Starting at <span>$899</span> / per person</p>
+          <button>Book Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================
+     ❓ FREQUENTLY ASKED QUESTIONS SECTION
+========================================= -->
+<section class="faq-section">
+  <h2 class="section-title">Frequently Asked <span>Questions</span></h2>
+  <p class="section-subtitle">Find answers to the most common travel queries below.</p>
+
+  <div class="faq-container">
+    <div class="faq-item">
+      <div class="faq-question">
+        <h3>How can I book a trip on TravelNow?</h3>
+        <span class="icon">+</span>
+      </div>
+      <div class="faq-answer">
+        <p>You can easily book a trip by searching your destination, selecting dates, and confirming your booking using our secure payment options.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <h3>Can I cancel or modify my booking?</h3>
+        <span class="icon">+</span>
+      </div>
+      <div class="faq-answer">
+        <p>Yes, you can modify or cancel your bookings anytime before the scheduled date, depending on the cancellation policy of your selected package.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <h3>Do you offer group travel discounts?</h3>
+        <span class="icon">+</span>
+      </div>
+      <div class="faq-answer">
+        <p>Absolutely! We offer exclusive discounts for group and family travel packages. Contact our support team for custom offers.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <h3>Is my payment information safe?</h3>
+        <span class="icon">+</span>
+      </div>
+      <div class="faq-answer">
+        <p>Yes, all transactions are encrypted and processed through trusted, secure payment gateways to ensure your data’s safety.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== Newsletter Section ===== -->
+<section class="newsletter">
+  <div class="newsletter-content">
+    <h2>Subscribe for <span>Exclusive Travel Offers</span></h2>
+    <p>Join our mailing list and get the best travel deals, destination tips, and vacation inspiration directly to your inbox.</p>
+
+    <form class="newsletter-form">
+      <input type="email" placeholder="Enter your email address" required>
+      <button type="submit">Subscribe</button>
+    </form>
+
+    <small>We respect your privacy. Unsubscribe anytime.</small>
+  </div>
+</section>
+<!-- ===== Contact Section ===== -->
+<section class="contact">
+  <div class="contact-container">
+    <div class="contact-info">
+      <h2>Get In Touch</h2>
+      <p>We’d love to hear from you! Whether you have a question about destinations, pricing, or anything else, our team is ready to answer all your questions.</p>
+
+      <div class="contact-details">
+        <p><i class="fas fa-map-marker-alt"></i> 123 Adventure Street, New Delhi, India</p>
+        <p><i class="fas fa-phone-alt"></i> +91 98765 43210</p>
+        <p><i class="fas fa-envelope"></i> contact@travelnow.com</p>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <form>
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea rows="5" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Footer Section ===== -->
+<footer>
+  <div class="footer-container">
+    <div class="footer-about">
+      <h3>Travel<span>Now</span></h3>
+      <p>Discover new horizons and explore the beauty of the world with us. Your journey begins here!</p>
+    </div>
+
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="destination.html">Destinations</a></li>
+        <li><a href="package.html">Packages</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-social">
+      <h4>Follow Us</h4>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 TravelNow. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<!-- Font Awesome (for icons) -->
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+
+
+
+
+
+  <!-- ===== JavaScript ===== -->
+  <script>
+    // ===== Simple Carousel =====
+    let slides = document.querySelectorAll('.slide');
+    let index = 0;
+
+    function showSlide() {
+      slides.forEach((slide, i) => {
+        slide.classList.remove('active');
+        if (i === index) slide.classList.add('active');
+      });
+      index = (index + 1) % slides.length;
+    }
+    setInterval(showSlide, 4000);
+
+    // ===== Hamburger Toggle =====
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('nav-links');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active'); // animate icon
+      navLinks.classList.toggle('show'); // ✅ corrected class name
+    });
+      // ===== Simple Testimonial Slider =====
+  const testimonialCards = document.querySelectorAll('.testimonial-card');
+  let current = 0;
+
+  setInterval(() => {
+    testimonialCards[current].classList.remove('active');
+    current = (current + 1) % testimonialCards.length;
+    testimonialCards[current].classList.add('active');
+  }, 1000);
+
+  // ===== FAQ Toggle Script =====
+  const faqItems = document.querySelectorAll(".faq-item");
+
+  faqItems.forEach(item => {
+    item.addEventListener("click", () => {
+      item.classList.toggle("active");
+    });
+  });
+  </script>
+</body>
+</html>

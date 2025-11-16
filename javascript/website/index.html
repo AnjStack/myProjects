@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FreshFuel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <!-- Navbar styles (small, scoped) -->
+    <style>
+      /* Navbar: compact, responsive */
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1rem 1.25rem;
+        position: sticky;
+        top: 0;
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(6px);
+        z-index: 60;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      }
+      .nav__logo {
+        font-weight: 700;
+        font-size: 1.1rem;
+        color: #0b1220;
+        text-decoration: none;
+      }
+      /* Mobile dropdown panel */
+      .nav__links {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        background: #ffffff;
+        box-shadow: 0 8px 24px rgba(11, 18, 32, 0.08);
+        border-bottom-left-radius: 8px;
+        border-bottom-right-radius: 8px;
+        padding: 0 1rem;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 260ms ease, padding 260ms ease,
+          opacity 260ms ease;
+        opacity: 0;
+        pointer-events: none;
+        z-index: 55;
+      }
+      .nav__links a {
+        padding: 0.75rem 0.5rem;
+        border-radius: 6px;
+        color: #0b1220;
+        text-decoration: none;
+        font-weight: 500;
+      }
+      .nav__actions {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+      }
+      /* place hamburger in top-right corner on mobile */
+      .nav__toggle {
+        background: transparent;
+        border: 0;
+        padding: 0.25rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        position: absolute;
+        right: 0.75rem;
+        top: 0.6rem;
+        z-index: 70; /* above dropdown */
+      }
+      /* open state shows the dropdown panel */
+      .nav--open .nav__links {
+        max-height: 420px; /* enough to show items */
+        opacity: 1;
+        pointer-events: auto;
+        padding: 0.75rem 1rem 1rem;
+      }
+      /* prevent body scroll when menu open (applied by JS) */
+      .no-scroll {
+        overflow: hidden;
+      }
+      /* Desktop layout */
+      @media (min-width: 768px) {
+        .nav {
+          padding: 1rem 2rem;
+        }
+        .nav__toggle {
+          display: none;
+          position: static;
+        }
+        .nav__links {
+          /* restore desktop inline layout */
+          position: static;
+          display: flex !important;
+          flex-direction: row;
+          gap: 1rem;
+          margin: 0;
+          width: auto;
+          margin-left: auto; /* push links to the right edge */
+          justify-content: flex-end; /* start items from the right */
+          background: transparent;
+          box-shadow: none;
+          padding: 0;
+          max-height: none;
+          opacity: 1;
+          pointer-events: auto;
+        }
+        .nav__links a {
+          padding: 0;
+        }
+      }
+
+      /* Make the "View Menu" button black text with black border */
+      .hero__actions .btn--secondary {
+        color: #000;
+        border: 1px solid #000;
+        background: transparent;
+      }
+
+      /* Ensure the button retains its padding / appearance if .btn sets background */
+      .hero__actions .btn--secondary:hover {
+        background: rgba(0, 0, 0, 0.04);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Insert navbar here -->
+    <header>
+      <nav class="nav" role="navigation" aria-label="Main navigation">
+        <a class="nav__logo" href="#top">FreshFuel</a>
+
+        <button
+          class="nav__toggle"
+          id="navToggle"
+          aria-controls="primaryNav"
+          aria-expanded="false"
+          aria-label="Toggle menu"
+        >
+          <!-- simple hamburger -->
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              d="M4 7h16M4 12h16M4 17h16"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+          </svg>
+        </button>
+
+        <div id="primaryNav" class="nav__links" aria-hidden="true">
+          <a href="#how">How It Works</a>
+          <a href="#menu">Menu</a>
+          <a href="#plans">Plans</a>
+          <a href="#testimonials">Testimonials</a>
+          <a href="#get-started" class="btn btn--primary">Get Started</a>
+        </div>
+
+        <div class="nav__actions">
+          <a href="#login" class="btn btn--secondary" style="display: none"
+            >Log in</a
+          >
+          <!-- Desktop CTA (visible via CSS in your main stylesheet) -->
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero__content">
+          <h1 class="hero__title">
+            FreshFuel: Nutritious Meals Delivered Fast & Fresh to Your Door
+          </h1>
+          <p class="hero__desc">
+            Discover the easiest way to eat well. Delicious, chef-crafted meals
+            delivered right to your door—no prep, no stress, just pure
+            nutrition.
+          </p>
+          <div class="hero__actions">
+            <a href="#get-started" class="btn btn--primary"
+              >Get Started Today</a
+            >
+            <a href="#menu" class="btn btn--secondary">View Menu</a>
+          </div>
+        </div>
+        <div class="hero__media">
+          <div class="hero__media-card">
+            <img
+              src="/images/Picture1.png"
+              alt="Healthy meal bowl in a modern kitchen"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="how">
+        <div class="how__inner">
+          <h2 class="how__title">How It Works: Healthy Eating Made Simple</h2>
+          <div class="how__grid">
+            <article class="step reveal">
+              <div class="step__num">01</div>
+              <h3 class="step__title">Browse &amp; Choose</h3>
+              <p class="step__desc">
+                Explore our chef-curated weekly menu featuring fresh, wholesome
+                ingredients sourced from local farms. Every dish is designed to
+                delight your taste buds while nourishing your body.
+              </p>
+            </article>
+            <article class="step reveal">
+              <div class="step__num">02</div>
+              <h3 class="step__title">Select Your Plan</h3>
+              <p class="step__desc">
+                Pick a flexible subscription plan tailored to your lifestyle and
+                dietary needs. Whether you're feeding yourself or your family,
+                we have options that work for you.
+              </p>
+            </article>
+            <article class="step reveal">
+              <div class="step__num">03</div>
+              <h3 class="step__title">Enjoy Fresh Meals</h3>
+              <p class="step__desc">
+                We prepare and deliver your meals quickly, ensuring they arrive
+                fresh at your doorstep. Just heat, eat, and savor nutritious
+                food without any of the hassle.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="why">
+        <div class="why__inner">
+          <div class="why__content">
+            <h2 class="why__title reveal">
+              Why FreshFuel? Three Reasons to Love Us
+            </h2>
+            <p class="why__lead reveal">
+              At FreshFuel, we're committed to making healthy eating convenient,
+              delicious, and accessible. Our mission is to fuel your best life
+              with meals that are as nutritious as they are satisfying.
+            </p>
+            <p class="why__lead reveal">
+              From farm-fresh ingredients to chef-inspired recipes, every aspect
+              of FreshFuel is designed with your wellness in mind. Discover what
+              sets us apart from other meal delivery services.
+            </p>
+          </div>
+          <div class="why__media reveal">
+            <div class="why__media-card">
+              <img
+                src="/images/Picture2.png"
+                alt="Person enjoying healthy meal"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="ingredients">
+        <div class="ingredients__inner">
+          <div class="ingredients__content">
+            <h2 class="ingredients__title reveal">
+              Fresh Ingredients, Every Time
+            </h2>
+            <h3 class="ingredients__subtitle reveal">Quality You Can Taste</h3>
+            <p class="ingredients__desc reveal">
+              We source locally and sustainably to ensure peak flavor and
+              nutrition in every bite. Our partnerships with trusted farms mean
+              you get the freshest produce, proteins, and grains available.
+            </p>
+            <p class="ingredients__desc reveal">
+              Meals are crafted daily by expert chefs with no preservatives or
+              artificial additives. We believe real food should taste
+              real—vibrant, wholesome, and absolutely delicious.
+            </p>
+          </div>
+          <div class="ingredients__media reveal">
+            <div class="ingredients__media-card">
+              <img
+                src="/images/Picture3.png"
+                alt="Fresh vegetables on a cutting board"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="plans">
+        <div class="plans__bg">
+          <img src="/images/Picture2.png" alt="Background artwork" />
+        </div>
+        <div class="plans__inner">
+          <h2 class="plans__title reveal">Flexible Plans That Fit Your Life</h2>
+          <div class="plans__grid">
+            <article class="plan-card reveal">
+              <h3 class="plan-card__title">Weekly Subscriptions</h3>
+              <p class="plan-card__desc">
+                Perfect for busy professionals who want consistent, healthy
+                meals throughout the week. Choose from 5, 7, or 10 meals per
+                week.
+              </p>
+            </article>
+            <article class="plan-card reveal">
+              <h3 class="plan-card__title">Bi-Weekly Options</h3>
+              <p class="plan-card__desc">
+                Ideal for those who want flexibility while maintaining healthy
+                eating habits. Deliveries every two weeks with easy scheduling.
+              </p>
+            </article>
+            <article class="plan-card reveal">
+              <h3 class="plan-card__title">Monthly Plans</h3>
+              <p class="plan-card__desc">
+                Great for meal planning ahead and enjoying maximum savings.
+                Stock your fridge with nutritious options all month long.
+              </p>
+            </article>
+          </div>
+          <p class="plans__note reveal">
+            Customize your meals to suit dietary preferences: vegan, keto,
+            gluten-free, paleo, and more. Pause or cancel anytime with no
+            commitments or hidden fees. Your wellness journey should be on your
+            terms.
+          </p>
+        </div>
+      </section>
+      <section class="delivery">
+        <div class="delivery__inner">
+          <div class="delivery__content">
+            <h2 class="delivery__title reveal">Lightning–Fast Delivery</h2>
+            <h3 class="delivery__subtitle reveal">
+              Fresh to Your Door in 24 Hours
+            </h3>
+            <p class="delivery__desc reveal">
+              We know timing matters when it comes to fresh food. That's why
+              meals arrive at your doorstep within 24 hours of preparation,
+              ensuring maximum freshness and flavor in every container.
+            </p>
+            <p class="delivery__desc reveal">
+              Our reliable delivery windows mean you can plan your day without
+              worry. Choose morning or evening delivery slots that work with
+              your schedule, and track your order in real time.
+            </p>
+            <div class="delivery__stats">
+              <div class="stat reveal">
+                <div class="stat__value">24h</div>
+                <div class="stat__label">Delivery Time</div>
+                <div class="stat__sublabel">From kitchen to your door</div>
+              </div>
+              <div class="stat reveal">
+                <div class="stat__value">99%</div>
+                <div class="stat__label">On‑Time Rate</div>
+                <div class="stat__sublabel">Reliable every time</div>
+              </div>
+            </div>
+          </div>
+          <div class="delivery__media reveal">
+            <div class="delivery__media-card">
+              <img
+                src="/images/Picture4.png"
+                alt="Courier delivering fresh meals"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="testimonials">
+        <div class="testimonials__inner">
+          <h2 class="testimonials__title reveal">
+            What Our Customers Are Saying
+          </h2>
+          <p class="testimonials__lead reveal">
+            Don't just take our word for it—hear from real FreshFuel customers
+            who've transformed their eating habits and discovered how convenient
+            healthy living can be.
+          </p>
+          <div class="testimonials__grid">
+            <blockquote class="quote-card reveal">
+              <p class="quote-card__text">
+                The variety of meals keeps things exciting, and I love that I'm
+                supporting local farms while eating better. FreshFuel has become
+                an essential part of my routine!
+              </p>
+              <footer class="quote-card__author">— Michael R., Boston</footer>
+            </blockquote>
+            <blockquote class="quote-card reveal">
+              <p class="quote-card__text">
+                As a busy parent, FreshFuel saves me hours every week. The kids
+                actually enjoy the meals, and I feel good knowing they're eating
+                nutritious food made with quality ingredients.
+              </p>
+              <footer class="quote-card__author">— Jennifer L., Austin</footer>
+            </blockquote>
+          </div>
+        </div>
+      </section>
+      <section class="reviews">
+        <div class="reviews__inner">
+          <div class="reviews__grid">
+            <figure class="bubble-card reveal">
+              <figcaption class="bubble-card__name">Sarah M., NYC</figcaption>
+              <blockquote class="bubble-card__text">
+                "FreshFuel changed my life! The meals are delicious, and I love
+                how easy it is to stay on track with my nutrition goals. I've
+                tried other services, but nothing compares to the quality and
+                taste here."
+              </blockquote>
+            </figure>
+            <figure class="bubble-card reveal">
+              <figcaption class="bubble-card__name">
+                Jason T., San Francisco
+              </figcaption>
+              <blockquote class="bubble-card__text">
+                "The flexible plans mean I never feel locked in, and the
+                delivery is always on time. I appreciate being able to pause
+                when I'm traveling and restart seamlessly. Highly recommend!"
+              </blockquote>
+            </figure>
+            <figure class="bubble-card reveal">
+              <figcaption class="bubble-card__name">
+                Priya K., Chicago
+              </figcaption>
+              <blockquote class="bubble-card__text">
+                "Finally, a meal service that tastes great and uses real
+                ingredients. I feel energized every day and no longer have that
+                afternoon slump. The vegan options are incredible!"
+              </blockquote>
+            </figure>
+          </div>
+          <p class="reviews__note">
+            Join thousands of satisfied customers who've made FreshFuel their
+            trusted partner in healthy eating. Experience the difference that
+            quality ingredients and expert preparation can make in your daily
+            life.
+          </p>
+        </div>
+      </section>
+      <section class="cta">
+        <div class="cta__inner">
+          <div class="cta__media reveal">
+            <div class="cta__media-card">
+              <img
+                src="/images/Picture5.png"
+                alt="Fresh vegetables illustration"
+              />
+            </div>
+          </div>
+          <div class="cta__content">
+            <h2 class="cta__title reveal">
+              Ready to Eat Better? Join FreshFuel Today!
+            </h2>
+            <h3 class="cta__subtitle reveal">Limited Time Offer</h3>
+            <p class="cta__desc reveal">
+              Sign up now and get 20% off your first subscription box. Start
+              your journey to better health with chef-crafted meals delivered
+              fresh to your door.
+            </p>
+            <p class="cta__desc reveal">
+              No long-term commitments required. Cancel or pause anytime with
+              just a few clicks. Experience the FreshFuel difference risk-free
+              and discover how easy healthy eating can be.
+            </p>
+
+            <div class="cta__perks">
+              <div class="perk reveal">
+                <div class="perk__icon" aria-hidden="true">🎁</div>
+                <div class="perk__body">
+                  <div class="perk__title">20% Off First Box</div>
+                  <div class="perk__desc">
+                    New customers save on their first delivery
+                  </div>
+                </div>
+              </div>
+              <div class="perk reveal">
+                <div class="perk__icon" aria-hidden="true">✓</div>
+                <div class="perk__body">
+                  <div class="perk__title">No Commitments</div>
+                  <div class="perk__desc">
+                    Cancel anytime, no questions asked
+                  </div>
+                </div>
+              </div>
+              <div class="perk reveal">
+                <div class="perk__icon" aria-hidden="true">🚚</div>
+                <div class="perk__body">
+                  <div class="perk__title">Free Delivery</div>
+                  <div class="perk__desc">On all orders over $50</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="final">
+        <div class="final__inner">
+          <div class="final__content">
+            <h2 class="final__title reveal">Start Your Healthy Journey</h2>
+            <p class="final__lead reveal">
+              Join the FreshFuel family today and discover how delicious
+              nutritious eating can be. Chef-crafted meals, locally sourced
+              ingredients, and flexible plans designed for your lifestyle.
+            </p>
+            <div class="final__actions reveal">
+              <a href="#get-started" class="btn btn--primary"
+                >Sign Up Now &amp; Save 20%</a
+              >
+            </div>
+            <hr class="final__divider" />
+            <div class="final__links">
+              <div class="col">
+                <h3>Contact Us</h3>
+                <p>hello@freshfuel.com</p>
+                <p>1-800-FRESH-00</p>
+              </div>
+              <div class="col">
+                <h3>Quick Links</h3>
+                <p>How It Works • Menu • Plans</p>
+                <p>FAQs • Blog</p>
+              </div>
+              <div class="col">
+                <h3>Follow Us</h3>
+                <p>Instagram • Facebook • Twitter</p>
+                <p>Stay connected for recipes &amp; tips</p>
+              </div>
+            </div>
+          </div>
+          <div class="final__media reveal">
+            <img
+              src="/images/Picture6.png"
+              alt="Bowls of fresh meals illustration"
+            />
+          </div>
+        </div>
+      </section>
+    </main>
+    <script>
+      // Enhanced mobile menu toggle: block body scroll, close on outside click or link click
+      (function () {
+        const btn = document.getElementById("navToggle");
+        const navPanel = document.getElementById("primaryNav");
+        const rootNav = document.querySelector(".nav");
+        if (!btn || !navPanel || !rootNav) return;
+
+        function setOpen(open) {
+          rootNav.classList.toggle("nav--open", open);
+          btn.setAttribute("aria-expanded", String(Boolean(open)));
+          navPanel.setAttribute("aria-hidden", String(!open));
+          document.body.classList.toggle("no-scroll", open);
+        }
+
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          setOpen(!rootNav.classList.contains("nav--open"));
+        });
+
+        // Close when clicking a nav link (mobile)
+        navPanel.addEventListener("click", (e) => {
+          const target = e.target;
+          if (target && target.tagName === "A") {
+            setOpen(false);
+          }
+        });
+
+        // Close when clicking outside the nav
+        document.addEventListener("click", (e) => {
+          if (
+            !rootNav.contains(e.target) &&
+            rootNav.classList.contains("nav--open")
+          ) {
+            setOpen(false);
+          }
+        });
+
+        // Close on Escape
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && rootNav.classList.contains("nav--open")) {
+            setOpen(false);
+            btn.focus();
+          }
+        });
+      })();
+    </script>
+    <script src="./script.js"></script>
+  </body>
+</html>
