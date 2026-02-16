@@ -1,0 +1,113 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Poppins, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #0f0f0f, #1a1a1a);
+    height: 100vh;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+.container {
+    width: 90%;
+    max-width: 850px;
+    text-align: center;
+}
+
+h1 {
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px #00eaff;
+}
+
+.btn-box {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+button {
+    padding: 12px 20px;
+    font-size: 16px;
+    border: none;
+    background: #00eaff;
+    color: #000;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+.palette {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: rgba(255,255,255,0.1);
+    padding: 12px;
+    border-radius: 15px;
+    text-align: center;
+    backdrop-filter: blur(5px);
+    position: relative;
+    cursor: pointer;
+}
+
+.color-box {
+    height: 90px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.lock {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.saved-palettes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.saved-item {
+    background: rgba(255,255,255,0.1);
+    padding: 12px;
+    border-radius: 12px;
+}
+
+.saved-colors {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.saved-color {
+    flex: 1;
+    height: 40px;
+    border-radius: 8px;
+}
+
+.delete-btn {
+    background: red;
+    padding: 5px 10px;
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    cursor: pointer;
+}

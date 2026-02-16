@@ -1,35 +1,126 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Responsive Navbar</title>
-  <!-- link css file -->
-   <link rel="stylesheet" href="style.css"/>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modern Product Showcase</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif;}
+    body{background:#f2f4f7;color:#222;overflow-x:hidden;}
+
+    /* HEADER */
+    header{
+      width:100%;padding:18px 60px;display:flex;justify-content:space-between;align-items:center;
+      background:#fff;box-shadow:0 2px 15px rgba(0,0,0,0.08);position:fixed;top:0;left:0;z-index:10;
+    }
+    header h1{font-size:28px;font-weight:600;color:#222;}
+    nav a{margin-left:25px;text-decoration:none;color:#333;font-size:16px;transition:0.3s;}
+    nav a:hover{color:#007bff;}
+
+    /* HERO SECTION */
+    .hero{
+      height:100vh;width:100%;display:flex;justify-content:center;align-items:center;flex-direction:column;
+      padding:20px;text-align:center;background:linear-gradient(135deg,#005eff,#9400ff);color:#fff;
+    }
+    .hero h2{font-size:50px;font-weight:700;margin-bottom:15px;animation:fade .8s ease-in-out;}
+    .hero p{font-size:18px;margin-bottom:25px;opacity:0.9;animation:fade 1s ease-in-out;}
+    .hero button{
+      padding:12px 30px;font-size:18px;background:#fff;color:#222;border:none;border-radius:6px;
+      cursor:pointer;transition:0.3s;font-weight:600;
+    }
+    .hero button:hover{transform:scale(1.08);} 
+
+    /* KEYFRAMES */
+    @keyframes fade{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+    /* PRODUCT SECTION */
+    .products{padding:100px 60px;text-align:center;}
+    .products h2{font-size:36px;margin-bottom:40px;font-weight:600;}
+
+    .grid{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:25px;
+    }
+    .card{
+      background:#fff;padding:20px;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,0.1);
+      transition:.3s;text-align:center;
+    }
+    .card:hover{transform:translateY(-8px);} 
+    .card img{
+      width:100%;border-radius:10px;margin-bottom:15px;
+    }
+    .card h3{margin-bottom:10px;font-size:22px;}
+    .card button{
+      margin-top:10px;padding:10px 20px;border:none;background:#007bff;color:#fff;border-radius:6px;
+      cursor:pointer;font-size:15px;transition:.3s;
+    }
+    .card button:hover{background:#0059d4;}
+
+    /* FOOTER */
+    footer{
+      padding:30px;text-align:center;background:#111;color:#fff;margin-top:80px;
+    }
+
+    @media(max-width:768px){header{padding:15px 25px;} .hero h2{font-size:35px;}}
+  </style>
 </head>
 <body>
 
-  <nav class="navbar">
-    <div class="logo">MyWebsite</div>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#">Home</a></li>
-      <li><a href="#">About</a></li>
-      <li><a href="#">Services</a></li>
-      <li><a href="#">Portfolio</a></li>
-      <li><a href="#">Contact</a></li>
-    </ul>
-    <div class="hamburger" id="hamburger">
-      <span></span>
-      <span></span>
-      <span></span>
-    </div>
+<header>
+  <h1>Showcase</h1>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#products">Products</a>
+    <a href="#contact">Contact</a>
   </nav>
-  
+</header>
 
+<section class="hero" id="home">
+  <h2>Modern Product Showcase</h2>
+  <p>Fully Responsive | Smooth Animations | Perfect for YouTube</p>
+  <button onclick="scrollToProducts()">Explore Products</button>
+</section>
 
+<section class="products" id="products">
+  <h2>Featured Products</h2>
+  <div class="grid">
 
+    <div class="card">
+      <img src="https://picsum.photos/300/200?1" />
+      <h3>Smart Watch</h3>
+      <p>Premium quality smartwatch with modern features.</p>
+      <button onclick="buy()">Buy Now</button>
+    </div>
 
-  <!-- link js file -->
-   <script src="script.js"></script>
+    <div class="card">
+      <img src="https://picsum.photos/300/200?2" />
+      <h3>Wireless Headphones</h3>
+      <p>Crystal clear sound with noise cancellation.</p>
+      <button onclick="buy()">Buy Now</button>
+    </div>
+
+    <div class="card">
+      <img src="https://picsum.photos/300/200?3" />
+      <h3>Smart Speaker</h3>
+      <p>Control your home with just your voice.</p>
+      <button onclick="buy()">Buy Now</button>
+    </div>
+
+  </div>
+</section>
+
+<footer id="contact">
+  <p>© 2025 Showcase | All Rights Reserved</p>
+</footer>
+
+<script>
+  function scrollToProducts(){
+    document.querySelector('#products').scrollIntoView({behavior:'smooth'});
+  }
+
+  function buy(){
+    alert("Thank you for choosing this product! ❤️");
+  }
+</script>
+
 </body>
 </html>
